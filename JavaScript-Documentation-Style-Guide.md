@@ -1,7 +1,7 @@
 ### The JSdoc
 Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
 
-```
+```javascript
 /**
  * Constructs an Edge.
  * @param {Node} parent This Edge's source Node.
