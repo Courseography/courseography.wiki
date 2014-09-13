@@ -37,3 +37,12 @@ The different types are:
 Every type must be surrounded with braces, e.g. **{** string **}**
 
 ### Tags
+[Here is a full list of usable JSdoc tags](http://usejsdoc.org/)
+However, for our purposes we will only use a few. Additional tags can be appended at any time.
+
+* `@param`
+* `@return`
+* `@constructor`
+
+### Punctuation
+Every description in a JSdoc must end with a period. 
