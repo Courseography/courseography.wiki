@@ -23,6 +23,7 @@ JSdoc descriptions must be written in the passive voice, e.g `Constructs an Edge
 
 ### Types
 `@param` and `@return` tags must have declared types. This improves readability, as JavaScript is both a dynamically and weakly typed language and often it is difficult to determine the type of a variable.
+
 The different types are:
 * `{string}`
 * `{object}`
