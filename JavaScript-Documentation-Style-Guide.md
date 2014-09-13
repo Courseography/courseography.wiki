@@ -2,7 +2,8 @@
 * Every function must have a JSdoc
 
   These look like:
-  ```/**
+  ```
+/**
  * Constructs an Edge.
  * @param {Node} parent This Edge's source Node.
  * @param {Node} child This Edge's child Node.
@@ -16,6 +17,7 @@ function Edge(parent, child, name) {
     this.child = child;
     this.name = name;
     this.status = 'inactive';
-}```
+}
+```
 
 * Every global variable must have a description
