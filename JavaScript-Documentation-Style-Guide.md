@@ -63,5 +63,5 @@ Every description in a JSdoc must end with a period.
 ### Passive Voice
 As with global variables and JSdocs, the passive voice must be used here as well.
 
-### Single Line Comments
-* Every single line comment must be preceded by a single blank line.
+### Blank lines
+Every single line comment must be preceded by a single blank line.
