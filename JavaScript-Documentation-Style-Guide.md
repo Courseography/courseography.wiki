@@ -34,4 +34,4 @@ The different types are:
 * `{Section}`
 * The list will continue
 
-Every type must be surrounded with braces, e.g. **{**string**}**
+Every type must be surrounded with braces, e.g. **{** string **}**
