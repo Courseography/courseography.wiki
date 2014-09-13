@@ -1,4 +1,4 @@
-### The JSdoc
+## The JSdoc
 Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
 
 ```javascript
@@ -18,5 +18,6 @@ function Edge(parent, child, name) {
     this.status = 'inactive';
 }
 ```
-
+### Passive Voice
+JSdoc descriptions must be written in the passive voice, e.g `Constructs an Edge.`. 
 * Every global variable must have a description
