@@ -1,3 +1,9 @@
+#JavaScript Documentation
+Table of Contents:
+* JSdoc
+* Global Variables
+* Commenting
+
 ## The JSdoc
 Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
 
