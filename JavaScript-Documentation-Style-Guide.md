@@ -35,3 +35,5 @@ The different types are:
 * The list will continue
 
 Every type must be surrounded with braces, e.g. **{** string **}**
+
+### Tags
