@@ -19,5 +19,4 @@ function Edge(parent, child, name) {
 }
 ```
 ### Passive Voice
-JSdoc descriptions must be written in the passive voice, e.g `Constructs an Edge.`. 
-* Every global variable must have a description
+JSdoc descriptions must be written in the passive voice, e.g `Constructs an Edge.`.
