@@ -1,8 +1,8 @@
-
+All commit messages should be of the form:
 ```
-Component: Short Description
+Branch: Short Description.
  
-Optional Long Description
+Optional Long Description.
  
 Fixes #xxx
 Closes gh-yyy
