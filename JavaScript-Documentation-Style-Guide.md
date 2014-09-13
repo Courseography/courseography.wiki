@@ -1,7 +1,5 @@
 ### The JSdoc
-* Every function must have a JSdoc
-
-  These sit atop the function declaration, and look like:
+Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
 
 ```
 /**
