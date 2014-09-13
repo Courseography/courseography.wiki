@@ -41,9 +41,9 @@ The type is put before the id, but after the tag, e.g. @param **{string}** name
 [Here is a full list of usable JSdoc tags](http://usejsdoc.org/)
 However, for our purposes we will only use a few. Additional tags can be appended at any time.
 
-* `@param`
-* `@return`
-* `@constructor`
+* `@param` - Used to define parameters.
+* `@return` - Used to define a function's return value.
+* `@constructor` - Used to indicate a constructor.
 
 ### Punctuation
 Every description in a JSdoc must end with a period. 
