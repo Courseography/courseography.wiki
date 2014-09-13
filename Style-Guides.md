@@ -1,4 +1,4 @@
 * Documentation
-* * JavaScript
+  * JavaScript
 
 * Code
