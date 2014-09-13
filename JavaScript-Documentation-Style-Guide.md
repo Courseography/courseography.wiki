@@ -35,6 +35,7 @@ The different types are:
 * The list will continue
 
 Every type must be surrounded with braces, e.g. **{** string **}**
+The type is put before the id, but after the tag, e.g. @param **{string}** name
 
 ### Tags
 [Here is a full list of usable JSdoc tags](http://usejsdoc.org/)
