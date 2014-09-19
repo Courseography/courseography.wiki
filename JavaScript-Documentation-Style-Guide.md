@@ -62,7 +62,7 @@ However, for our purposes we will only use a few. Additional tags can be appende
 * `@return` - Used to define a function's return value.
 * `@constructor` - Used to indicate a constructor.
 
-## Global Variable Documentation
+## Global Variables
 
 ## Commenting
 
