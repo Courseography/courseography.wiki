@@ -9,6 +9,10 @@ Closes ##yyy
 Ref #zzz
 ```
 
+If using the terminal to commit:
+`git commit -m"Example commit message"` works, but makes it more difficult to write the optional description.
+Use `git commit` to bring up an editor in the terminal to facilitate writing longer commit messages.
+
 Example:
 Let `mybranch` be the branch that is being committed to.
 ```
