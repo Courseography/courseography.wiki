@@ -24,8 +24,8 @@ function Edge(parent, child, name) {
     this.status = 'inactive';
 }
 ```
-### Passive Voice
-JSdoc descriptions must be written in the passive voice, e.g `Constructs an Edge.`.
+### Declarative Voice
+JSdoc descriptions must be written in the declarative voice, e.g `Constructs an Edge.`.
 
 ### Types
 `@param` and `@return` tags must have declared types. This improves readability, as JavaScript is both a dynamically and weakly typed language and often it is difficult to determine the type of a variable.
@@ -60,8 +60,8 @@ Every description in a JSdoc must end with a period.
 
 ## Commenting
 
-### Passive Voice
-As with global variables and JSdocs, the passive voice must be used here as well.
+### Declarative Voice
+As with global variables and JSdocs, the declarative voice must be used here as well.
 
 ### Blank lines
 Every single line comment must be preceded by a single blank line.
