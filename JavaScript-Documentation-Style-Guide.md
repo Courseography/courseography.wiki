@@ -2,7 +2,7 @@
 Table of Contents:
 * [General Guidelines](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#general-guidelines)
 * [JSdoc](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#jsdoc)
-* [Global Variables](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#global-variables)
+* [Global Variable Documentation](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#global-variables)
 * [Commenting](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#commenting)
 
 ## General Guidelines
@@ -62,7 +62,7 @@ However, for our purposes we will only use a few. Additional tags can be appende
 * `@return` - Used to define a function's return value.
 * `@constructor` - Used to indicate a constructor.
 
-## Global Variables
+## Global Variable Documentation
 
 ## Commenting
 
