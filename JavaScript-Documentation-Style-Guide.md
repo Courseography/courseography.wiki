@@ -1,9 +1,9 @@
 #JavaScript Documentation
 Table of Contents:
-* General Guidelines
-* JSdoc
-* Global Variables
-* Commenting
+* [General Guidelines](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#general-guidelines)
+* [JSdoc](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#jsdoc)
+* [Global Variables](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#global-variables)
+* [Commenting](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide#commenting)
 
 ## General Guidelines
 
