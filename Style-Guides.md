@@ -1,4 +1,8 @@
-* Documentation
+## Documentation
   * [JavaScript](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Documentation-Style-Guide)
-
-* Code
+  * Haskell
+  * CSS
+## Code
+  * JavaScript
+  * Haskell
+  * CSS
