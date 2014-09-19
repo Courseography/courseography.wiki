@@ -1,8 +1,19 @@
 #JavaScript Documentation
 Table of Contents:
+* General Guidelines
 * JSdoc
 * Global Variables
 * Commenting
+
+## General Guidelines
+
+All documentation must follow the following guidelines.
+
+### Declarative Voice
+All documentation must be written in the declarative voice, e.g `Constructs an Edge.`.
+
+### Periods
+All documentation must end with a period.
 
 ## The JSdoc
 Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
@@ -24,8 +35,6 @@ function Edge(parent, child, name) {
     this.status = 'inactive';
 }
 ```
-### Declarative Voice
-JSdoc descriptions must be written in the declarative voice, e.g `Constructs an Edge.`.
 
 ### Types
 `@param` and `@return` tags must have declared types. This improves readability, as JavaScript is both a dynamically and weakly typed language and often it is difficult to determine the type of a variable.
@@ -53,15 +62,9 @@ However, for our purposes we will only use a few. Additional tags can be appende
 * `@return` - Used to define a function's return value.
 * `@constructor` - Used to indicate a constructor.
 
-### Punctuation
-Every description in a JSdoc must end with a period. 
-
 ## Global Variable Documentation
 
 ## Commenting
-
-### Declarative Voice
-As with global variables and JSdocs, the declarative voice must be used here as well.
 
 ### Blank lines
 Every single line comment must be preceded by a single blank line.
