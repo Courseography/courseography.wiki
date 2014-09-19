@@ -9,10 +9,10 @@ Table of Contents:
 
 All documentation must follow the following guidelines.
 
-### Declarative Voice
+**Declarative Voice**
 All documentation must be written in the declarative voice, e.g `Constructs an Edge.`.
 
-### Periods
+**Periods**
 All documentation must end with a period.
 
 ## The JSdoc
