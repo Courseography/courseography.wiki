@@ -1,1 +1,1 @@
-Courseography
+&copy Courseography
