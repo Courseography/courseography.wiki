@@ -1,1 +1,1 @@
-&copy Courseography
+Courseography - Ian Stewart-Binks, David Liu
