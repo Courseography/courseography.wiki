@@ -40,15 +40,21 @@ function Edge(parent, child, name) {
 `@param` and `@return` tags must have declared types. This improves readability, as JavaScript is both a dynamically and weakly typed language and often it is difficult to determine the type of a variable.
 
 The different types are:
+* `{boolean}`
 * `{string}`
-* `{object}`
 * `{number}`
 * `{object}`
 * `{Node}`
 * `{Edge}`
 * `{Course}`
 * `{Section}`
-* The list will continue
+* `{Array}` : Only use `{Array}` when the contents are unknown. Otherwise, use `{content-type[]}`, e.g. `{string[]}`.
+* `{HTMLElement}`
+* `{*}` : Refers to anything/everything
+* `{JSON}`
+* `{jQuery}`
+
+To use multiple types use the pipe character, e.g. `{HTMLElement|jQuery}`.
 
 Every type must be surrounded with braces, e.g. **{** string **}**
 
