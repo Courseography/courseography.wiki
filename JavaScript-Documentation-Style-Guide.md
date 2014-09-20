@@ -21,19 +21,11 @@ Every function must have a JSdoc. JSdocs sit atop the function declaration, and 
 ```javascript
 /**
  * Constructs an Edge.
- * @param {Node} parent This Edge's source Node.
- * @param {Node} child This Edge's child Node.
- * @param {string} name The id of the SVG path element that this Edge represents.
+ * @param {Node} source This Edge's source Node.
+ * @param {Node} target This Edge's target Node.
+ * @param {string} id The id of the SVG path element that this Edge represents.
  * @constructor
  */
-function Edge(parent, child, name) {
-    'use strict';
-
-    this.parent = parent;
-    this.child = child;
-    this.name = name;
-    this.status = 'inactive';
-}
 ```
 
 #### Types
