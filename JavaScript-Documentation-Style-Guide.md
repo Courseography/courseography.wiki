@@ -48,6 +48,7 @@ The different types are:
 * `{object}`
 * `{JSON}`
 * `{Array}` : Only use `{Array}` when the contents are unknown. Otherwise, use `{content-type[]}`, e.g. `{string[]}`.
+
 * `{Course}`
 * `{Section}`
 * `{Node}`
