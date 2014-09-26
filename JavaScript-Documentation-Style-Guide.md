@@ -40,18 +40,20 @@ function Edge(source, target, id) {
 `@param` and `@return` tags must have declared types. This improves readability, as JavaScript is both a dynamically and weakly typed language and often it is difficult to determine the type of a variable.
 
 The different types are:
+* `{*}` : Refers to anything/everything
+
 * `{boolean}`
 * `{string}`
 * `{number}`
 * `{object}`
-* `{Node}`
-* `{Edge}`
+* `{JSON}`
+* `{Array}` : Only use `{Array}` when the contents are unknown. Otherwise, use `{content-type[]}`, e.g. `{string[]}`.
 * `{Course}`
 * `{Section}`
-* `{Array}` : Only use `{Array}` when the contents are unknown. Otherwise, use `{content-type[]}`, e.g. `{string[]}`.
+* `{Node}`
+* `{Edge}`
+
 * `{HTMLElement}`
-* `{*}` : Refers to anything/everything
-* `{JSON}`
 * `{jQuery}`
 
 To use multiple types use the pipe character, e.g. `{HTMLElement|jQuery}`.
