@@ -5,7 +5,7 @@ Branch: Short Description.
 Optional Long Description.
  
 Fixes #xxx
-Closes ##yyy
+Closes #yyy
 Ref #zzz
 ```
 
