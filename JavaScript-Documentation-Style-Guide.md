@@ -15,6 +15,9 @@ All documentation must be written in the declarative voice, e.g `Constructs an E
 #### Periods
 All documentation must end with a period.
 
+#### Line Breaks
+Documentation line length must be 80 characters or less.
+
 ## The JSdoc
 Every function must have a JSdoc. JSdocs sit atop the function declaration, and look like this:
 
@@ -23,7 +26,8 @@ Every function must have a JSdoc. JSdocs sit atop the function declaration, and 
  * Constructs an Edge.
  * @param {Node} source This Edge's source Node.
  * @param {Node} target This Edge's target Node.
- * @param {string} id The id of the SVG path element that this Edge represents.
+ * @param {string} id The id of the SVG path element that this 
+                      Edge represents.
  * @constructor
  */
 function Edge(source, target, id) {
