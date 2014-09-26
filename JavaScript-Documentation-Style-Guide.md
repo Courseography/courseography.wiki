@@ -26,6 +26,14 @@ Every function must have a JSdoc. JSdocs sit atop the function declaration, and 
  * @param {string} id The id of the SVG path element that this Edge represents.
  * @constructor
  */
+function Edge(source, target, id) {
+    'use strict';
+
+    this.source = source;
+    this.target = target;
+    this.id = id;
+    this.status = 'inactive';
+}
 ```
 
 #### Types
