@@ -5,14 +5,17 @@
 * ...
 * ...
 
-## File Headers
+#### File Headers
 
-## The `setup.js` file
+#### The `setup.js` File
 
-## The `'use strict'` statement
+#### The `'use strict'` Statement
 
-## Line breaks
-
-## Chaining
+#### Line Breaks
 
 ## jQuery Efficiency
+
+#### Chaining
+#### Caching Selectors
+#### Multiple Selector Declaration
+
