@@ -4,6 +4,6 @@
   * CSS
 
 ## Code
-  * JavaScript
+  * [JavaScript](https://github.com/Ian-Stewart-Binks/courseography/wiki/JavaScript-Code-Etiquette)
   * Haskell
   * CSS
