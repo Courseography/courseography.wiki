@@ -15,7 +15,7 @@
 
 ###Variable naming###
 * CONSTANTS_ARE_IN_UPPERCASE.
-* For now, the rest are in camelCase.
+* The rest are in camelCase.
 
 ###jQuery selector caching###
 * Duplicated selectors can and often should be cached for efficiency.
@@ -23,7 +23,7 @@
 
 ###Function naming###
 * camelCase.
-* Imperative voice (Things such as `setMapSize()`)
+* Imperative voice (Things such as `makeNode()`)
 
 ###Line breaking###
 ```
