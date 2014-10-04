@@ -54,6 +54,6 @@ if (i === "i"
 }
 ```
 ###Quotation marks###
-* `'` is preferred over `"`.
+* `'` is necessary.
 
 
