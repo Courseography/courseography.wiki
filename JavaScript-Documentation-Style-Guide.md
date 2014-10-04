@@ -45,7 +45,7 @@ function Edge(source, target, id) {
 
 The different types are:
 
-* `{*}` : Refers to anything/everything
+* `{*}` : Refers to anything/everything.
 * `{boolean}`
 * `{string}`
 * `{number}`
@@ -61,9 +61,9 @@ The different types are:
 
 To use multiple types use the pipe character, e.g. `{HTMLElement|jQuery}`.
 
-Every type must be surrounded with braces, e.g. **{** string **}**
+Every type must be surrounded with braces, e.g. **{** `string` **}**.
 
-The type is put before the id, but after the tag, e.g. @param **{string}** name
+The type is put before the id, but after the tag, `e.g. @param **{string}** name`.
 
 #### Tags
 [Here is a full list of usable JSdoc tags.](http://usejsdoc.org/)
