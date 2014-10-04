@@ -26,35 +26,31 @@ The use-strict statement at the top of a function is absolutely necessary. The u
 
 ###jQuery selector caching###
 * Duplicated selectors can and often should be cached for efficiency.
-`#!javascript var circleObject = $("#circle");`
+`var circleObject = $("#circle");`
 
 ###Function naming###
 * camelCase.
 * Imperative voice (Things such as `makeNode()`)
 
 ###Line breaking###
-```
-#!javascript
+```javascript
 var x = 1 + 2 + 3 + 
   4;
 ```
 is preferred over
-```
-#!javascript
+```javascript
 var x = 1 + 2 + 3
   + 4;
 ```
-likewise,
-```
-#!javascript
+Likewise,
+```javascript
 if (i === "i" ||
     i === "j") {
 ...
 }
 ```
 is preferred over
-```
-#!javascript
+```javascript
 if (i === "i"
     || i === "j") {
 ...
