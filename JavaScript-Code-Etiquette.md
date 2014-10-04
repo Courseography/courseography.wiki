@@ -1,14 +1,21 @@
 #JavaScript Coding Style Guide#
 
+###`'use-strict';`###
+The use-strict statement at the top of a function is absolutely necessary. The use-strict statement lies underneath the function declaration, and has a blank line following it. It tells the compiler not to be lenient with the JavaScript code, which can be the first line of defence against syntactically incorrect or buggy code.
+
 ###var###
 * No implicit var declarations.
 * No duplicate variable declarations or shadowing.
+* Declare `var`iables at the top of the function, after the aforementioned use-strict's following blank line.
 
 ###Semicolons###
 * Always use semicolons. The JavaScript engine has the ability to infer semicolons, but omitting them is frowned upon.
 
 ###Spacing in equations###
-* Spacing in equations is necessary. `var x=2+2*65/2` < `var x = 2 + 2 * 65 / 2`. (Parenthesis would be good in this situation to- but that's for a different style tip).
+* Spacing in equations is necessary. `var x=2+2*65/2` < `var x = 2 + 2 * 65 / 2`.
+
+###Parenthesis in equations###
+* Keep in mind that parenthesis might help future programmers read your equations. Let's take the above example, but add in some more bits. `var x = 2 + 2 * 65 / 2^3 + 65 / 3` is a bit of an eyeful (maybe not the best case, but it can get the point across). Try simplifying it for the reader like: `var x = 2 + ((2 * 65) / 2^3) + (65 / 3)`.
 
 ###Function spacing###
 * Put a double space in between function declarations.
@@ -28,19 +35,19 @@
 ###Line breaking###
 ```
 #!javascript
-var 1 + 2 + 3 + 
+var x = 1 + 2 + 3 + 
   4;
 ```
 is preferred over
 ```
 #!javascript
-var 1 + 2 + 3
+var x = 1 + 2 + 3
   + 4;
 ```
 likewise,
 ```
 #!javascript
-if (i === "i" or
+if (i === "i" ||
     i === "j") {
 ...
 }
@@ -49,7 +56,7 @@ is preferred over
 ```
 #!javascript
 if (i === "i"
-    or i === "j") {
+    || i === "j") {
 ...
 }
 ```
