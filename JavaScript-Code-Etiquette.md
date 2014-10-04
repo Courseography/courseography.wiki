@@ -2,7 +2,7 @@
 
 ###var###
 * No implicit var declarations.
-* Duplicate declarations: I don't like them, but to be discussed. A bit too shadow-esque! However, I don't know why they *couldn't* be good.
+* No duplicate variable declarations or shadowing.
 
 ###Semicolons###
 * Always use semicolons. The JavaScript engine has the ability to infer semicolons, but omitting them is frowned upon.
@@ -11,8 +11,7 @@
 * Spacing in equations is necessary. `var x=2+2*65/2` < `var x = 2 + 2 * 65 / 2`. (Parenthesis would be good in this situation to- but that's for a different style tip).
 
 ###Function spacing###
-* I double space functions, but that's my own preference and I haven't looked up the suggested way to do it. 
-problem.js uses both single and double spaces. We should choose one- what are your thoughts?
+* Put a double space in between function declarations.
 
 ###Variable naming###
 * CONSTANTS_ARE_IN_UPPERCASE.
