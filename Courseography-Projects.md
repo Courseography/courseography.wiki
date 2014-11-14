@@ -1,5 +1,3 @@
-# Courseography Projects
-
 This page describes some of the directions for growth we're exploring for Courseography. Of course, this document is a work in progress, so if you think of something that's not listed on this page, let us know!
 
 ## New Departments, Faculties, and Campuses
