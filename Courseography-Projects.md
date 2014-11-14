@@ -18,7 +18,7 @@ In the long-term, we can support non-technical users to create graphs on their o
 
 All of the information found on the timetable grid tool is automatically parsed from the official Arts & Science website. Because each faculty (across all three campuses) records its course calendar and timetable information differently, variations on the current parser must be developed to handle the different web formats. (Currently, we have no "inside information" to directly get information from any department outside of Computer Science, and until this changes, we are stuck with parsing information from public webpages.)
 
-Currently, the parsing tool that we use is written in Python, making use of the [beautiful soup]() module. Depending on the tastes of whoever works on this, this may either stay in Python or be ported over to Haskell; our personal preference lies with the latter.
+Currently, the parsing tool that we use is written in Python, making use of the [beautiful soup](http://www.crummy.com/software/BeautifulSoup/) module. Depending on the tastes of whoever works on this, this may either stay in Python or be ported over to Haskell; our personal preference lies with the latter.
 
 Along the way, much refactoring should occur to unify the different parsers in a common framework. It is also very likely that our back-end data storage will be soon moving to a real database rather than a collection of JSON files, so this change would need to be integrated with the current parsing system.
 
