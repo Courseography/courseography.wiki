@@ -9,7 +9,9 @@ Courseography should be pretty easy to install, and should run on any platform. 
         $ pip install beautifulsoup4
         $ pip install xlrd
         ```
-- Haskell (2014.2.0.0 perferred) -- for installation details, see https://www.haskell.org/platform/linux.html
+      I strongly recommend you download Python 3.4 - it comes with pip.
+      
+- Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
     - Additional modules: happstack, blaze-html, blaze-svg, clay. Easiest way to install is using cabal:
 
         ```
@@ -54,8 +56,8 @@ This is the part that requires the Python modules listed above.
 
 ```
 $ cd utilities/web_parsing
-$ python main.py <path to master.xlsx> # This populates res/courses
-$ python main.py --dcstime "" # This creates res/timetable.html
+$ python3 main.py <path to master.xlsx> # This populates res/courses
+$ python3 main.py --dcstime "" # This creates res/timetable.html
 ```
 
 ## Generating the Graph and CSS
@@ -63,7 +65,7 @@ This generates a Haskell file that will generate the SVG for the prerequisite gr
 
 ```
 $ cd utilities/svg_parsing
-$ python svg_parser.py > ../../hs/SVGGen.hs
+$ python3 svg_parser.py > ../../hs/SVGGen.hs
 ```
 
 This generates all of the CSS files.
