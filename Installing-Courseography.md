@@ -61,18 +61,10 @@ $ python3 main.py --dcstime "" # This creates res/timetable.html
 ```
 
 ## Generating the Graph and CSS
-This generates a Haskell file that will generate the SVG for the prerequisite graph.
+This generates a Haskell file that will generate the SVG for the prerequisite graph, and all of the CSS files. Run the following command from the `courseography` directory.
 
 ```
-$ cd utilities/svg_parsing
-$ python3 svg_parser.py > ../../hs/SVGGen.hs
-```
-
-This generates all of the CSS files.
-
-```
-$ cd hs
-$ runhaskell cssGen.hs
+$ python3 setup.py
 ```
 
 ## Configuring the server
