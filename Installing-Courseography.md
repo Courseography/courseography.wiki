@@ -12,7 +12,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
       I strongly recommend you download Python 3.4 - it comes with pip.
       
 - Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
-    - Additional modules: happstack, blaze-html, blaze-svg, clay. Easiest way to install is using cabal:
+    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent. Easiest way to install is using cabal:
 
         ```
         $ cabal update # Update the package manager
@@ -20,6 +20,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
         $ cabal install blaze-html
         $ cabal install blaze-svg
         $ cabal install clay
+        $ cabal install persistent
         ```
 
 # Getting set up with Git/Github
