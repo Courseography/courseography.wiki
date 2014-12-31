@@ -63,7 +63,7 @@ $ python3 main.py <path to master.xlsx> # This populates res/courses
 $ python3 main.py --dcstime "" # This creates res/timetable.html
 ```
 
-## Creating the database
+## Creating the Database
 This generates a database file in the `hs/database` directory from the files in `courseography/res/courses/`.
 
 Run the following command from the `database` directory:
