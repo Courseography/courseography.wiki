@@ -12,7 +12,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
       I strongly recommend you download Python 3.4 - it comes with pip.
       
 - Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
-    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite. Easiest way to install is using cabal:
+    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template. Easiest way to install is using cabal:
 
         ```
         $ cabal update # Update the package manager
@@ -22,6 +22,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
         $ cabal install clay
         $ cabal install persistent
         $ cabal install persistent-sqlite
+        $ cabal install persistent-template
         ```
 
 # Getting set up with Git/Github
@@ -60,6 +61,14 @@ This is the part that requires the Python modules listed above.
 $ cd utilities/web_parsing
 $ python3 main.py <path to master.xlsx> # This populates res/courses
 $ python3 main.py --dcstime "" # This creates res/timetable.html
+```
+
+## Creating the database
+This generates a database file in the `hs/database` directory from the files in `courseography/res/courses/`.
+
+Run the following command from the `database` directory:
+```
+$ runhaskell -XFlexibleInstances database.hs
 ```
 
 ## Generating the Graph and CSS
