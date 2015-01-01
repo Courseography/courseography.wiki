@@ -87,7 +87,7 @@ Our final command is to start up the server.
 
 ```
 $ cd hs
-$ runhaskell server.hs
+$ runhaskell -XFlexibleInstances -idatabase server.hs
 ```
 
 Now open up your browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
