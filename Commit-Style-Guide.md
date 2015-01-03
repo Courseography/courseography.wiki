@@ -16,9 +16,9 @@ Use `git commit` to bring up an editor in the terminal to facilitate writing
 longer commit messages.
 
 Example:
-Let `mybranch` be the branch that is being committed to.
+Let `Issue-12345` be the branch that is being committed to.
 ```
-mybranch: A brief description of what was changed.
+Issue-12345: A brief description of what was changed.
 
 The optional long description should be used to inform future developers of
 any extra information. For example, known issues and bugs that pertain to the
