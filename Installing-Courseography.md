@@ -68,7 +68,7 @@ This generates a database file in the `hs/database` directory from the files in 
 
 Run the following command from the `database` directory:
 ```
-$ runhaskell -XFlexibleInstances database.hs
+$ runhaskell database.hs
 ```
 
 ## Generating the Graph and CSS
@@ -84,7 +84,7 @@ Our final command is to start up the server.
 
 ```
 $ cd hs
-$ runhaskell -XFlexibleInstances -idatabase server.hs
+$ runhaskell -idatabase server.hs
 ```
 
 Now open up your browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
