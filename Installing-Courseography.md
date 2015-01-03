@@ -32,7 +32,7 @@ After you have finished working through the latter, you should have:
 
 - A fork of the courseography repository associated in your Github account
 - A copy of the repository on your local machine (e.g., in `~/courseography`)
-- Your local repository should have two *remotes* (references to remote repositories, on github). Check this by doing the following (this is the last step in the "Fork a Repo" article):
+- Your local repository should have two *remotes* (references to remote repositories, on Github). Check this by doing the following (this is the last step in the "Fork a Repo" article):
 
     ```
     $ git remote -v
