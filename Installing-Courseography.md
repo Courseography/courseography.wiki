@@ -78,9 +78,6 @@ This generates a Haskell file that will generate the SVG for the prerequisite gr
 $ python3 setup.py
 ```
 
-## Configuring the server
-Open `server.hs`, and change the value of `staticDir` to the absolute path of your courseography directory.
-
 # Running the server!
 
 Our final command is to start up the server.
