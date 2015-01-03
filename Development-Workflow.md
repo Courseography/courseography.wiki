@@ -2,7 +2,6 @@
 The following steps describe the process of contributing to Courseography:
 
 1. Create and switch to a feature branch based on up to date local master branch
-
 $ git checkout -b issue-12345 
 
 2. Modify the files with the changes you want to implement. To check which files you've modified, as well as view your changes, use:
