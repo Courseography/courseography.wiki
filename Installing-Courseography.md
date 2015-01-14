@@ -29,6 +29,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
         $ cabal update # Update the package manager
         $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template
         ```
+
 # Getting set up with Git/Github
 Depending on your background, work through the "Set Up Git" and "Fork A Repo" here: https://help.github.com/categories/bootcamp/
 
