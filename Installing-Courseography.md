@@ -75,8 +75,8 @@ Run the following command from the `database` directory:
 $ runhaskell database.hs
 ```
 
-## Generating the Graph and CSS
-This generates a Haskell file that will generate the SVG for the prerequisite graph, and all of the CSS files. Run the following command from the `courseography` directory.
+## Generating the Graph
+This generates a Haskell file that will generate the SVG for the prerequisite graph. Run the following command from the `courseography` directory.
 
 ```
 $ python3 setup.py
@@ -84,7 +84,7 @@ $ python3 setup.py
 
 # Running the server!
 
-Our final command is to start up the server.
+Our final command is to start up the server. When the server is run, the CSS files are automatically regenerated.
 
 ```
 $ cd hs
