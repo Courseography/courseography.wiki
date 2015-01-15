@@ -1,6 +1,12 @@
+# Under Construction
+
 # `Response`
 
 To understand what the type `Response` means, let's first examine where `Response` is first used in Courseography.
+
+
+
+
 
 In the server, you will find something along the lines of:
 ```
