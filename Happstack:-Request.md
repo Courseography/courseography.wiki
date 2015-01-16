@@ -36,5 +36,3 @@ What we now see is the request that you just made in its entirety!
 
 Look [here](http://www.happstack.com/docs/happstack-server-7.0.0/doc/html/happstack-server/Happstack-Server-Internal-Types.html#t:Request) to see which methods we can use to dissect a request.
 
-To takeaway: The 'current' `Request` can always be accessed.
-
