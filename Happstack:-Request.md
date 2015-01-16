@@ -10,9 +10,8 @@ In the server, we can ask for the request with the [`ServerMonad`](https://githu
 
 ```
 reqExample :: ServerPartT IO Response
-reqExample =
-   do req <- askRq
-      ok $ toResponse $ show req
+reqExample = do req <- askRq
+                ok $ toResponse $ show req
 ```
 
 This example can be run in Happstack with the following `main` method:
@@ -22,10 +21,9 @@ code :: String
 code = "example"
 
 main :: IO ()
-main = do
-    simpleHTTP nullConf $
-      msum [ dir code $ reqExample
-           ]
+main = do simpleHTTP nullConf $
+          msum [ dir code $ reqExample
+               ]
 ```
 
 Now, let's run the example. When the server is running, we can now visit the page `http://localhost:8000/example/`.
