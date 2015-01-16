@@ -8,7 +8,7 @@ These two methods are generally defined as:
 *      GET : Get a file/data from the server.  
 *      POST : Give data to the server.
 
-In the server, we can ask for the request with the method `askRq`. Here is a simple example that I have put together:
+In the server, we can ask for the request with the method `askRq`. Here is a simple example:
 
 ```
 reqExample :: ServerPartT IO Response
