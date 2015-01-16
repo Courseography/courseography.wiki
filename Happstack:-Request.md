@@ -4,6 +4,10 @@
 
 A `Request` represents an HTTP request. This generally means that a user is either asking for data from the server, or trying to give data to the server.
 
+These two methods are generally defined as:  
+*      GET : Get a file/data from the server.  
+*      POST : Give data to the server.
+
 In the server, we can ask for the request with the method `askRq`. Here is a simple example that I have put together:
 
 ```
@@ -34,6 +38,18 @@ Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happin
 
 What do you see? The truth? Me too.
 
-These two actions are generally defined as:  
-*      GET : Get a file/data from the server.  
-*      POST : Give data to the server.
+### Anatomy of the `Request`
+rqSecure
+rqMethod
+rqSecure
+rqMethod
+rqPaths
+rqUri
+rqQuery
+rqInputsQuery
+rqInputsBody
+rqCookies
+rqVersion
+rqHeaders
+rqBody
+rqPeer
