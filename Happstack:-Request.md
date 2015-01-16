@@ -1,5 +1,3 @@
-# Under Construction
-
 # Request
 
 A `Request` represents an HTTP request. This generally means that a user is either asking for data from the server, or trying to give data to the server.
