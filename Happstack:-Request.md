@@ -17,7 +17,7 @@ reqExample =
       ok $ toResponse $ rqQuery req
 ```
 
-(We stuff the value of `askRq` into `req`, as `askRq` will return the type `m0 Request`, which unfortunately we cannot call rqQuery on :sob:)
+(We stuff the value of `askRq` into `req`, as `askRq` will return the type `m0 Request`, which unfortunately we cannot call `rqQuery` on :sob:)
 
 This example can be run in Happstack with the following `main` method:
 
@@ -28,7 +28,7 @@ code = "example"
 main :: IO ()
 main = do
     simpleHTTP nullConf $
-      msum [ dir code $  reqExample
+      msum [ dir code $ reqExample
            ]
 ```
 
