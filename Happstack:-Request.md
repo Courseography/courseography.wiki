@@ -6,7 +6,7 @@ These two methods are generally defined as:
 *      GET : Get a file/data from the server.  
 *      POST : Give data to the server.
 
-In the server, we can ask for the request with the method `askRq`. Here is a simple example:
+In the server, we can ask for the request with the [`ServerMonad`](https://github.com/Courseography/courseography/wiki/Happstack:-ServerMonad) method `askRq`. Here is a simple example:
 
 ```
 reqExample :: ServerPartT IO Response
