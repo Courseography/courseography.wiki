@@ -34,36 +34,9 @@ main = do
 
 Now, let's run the example. When the server is running, we can now visit the page `http://localhost:8000/example/`.
 
-What we now see is the request you just made, in its entirety! There's quite a lot of information there, but it will soon become easy to understand.
+What we now see is the request you just made, in its entirety!
 
-### Anatomy of the `Request`
-rqSecure
-rqMethod
-rqSecure
-rqMethod
-rqPaths
-rqUri
-rqQuery
-rqInputsQuery
-rqInputsBody
-rqCookies
-rqVersion
-rqHeaders
-rqBody
-rqPeer
-
-
-
-
-
-
-What do we see? Nothing! Fantastic!
-
-We see nothing because we are asking for the query parameters from the `Request`. This request has none, though.
-
-Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happiness=chocolate,peanutbutter`.
-
-What do you see? The truth? Me too.
+Look [here](http://www.happstack.com/docs/happstack-server-7.0.0/doc/html/happstack-server/Happstack-Server-Internal-Types.html#t:Request) to see which methods we can use to dissect a request.
 
 To takeaway: The 'current' `Request` can always be accessed.
 
