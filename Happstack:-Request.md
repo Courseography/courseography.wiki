@@ -32,7 +32,7 @@ main = do
 
 Now, let's run the example. When the server is running, we can now visit the page `http://localhost:8000/example/`.
 
-What we now see is the request you just made, in its entirety!
+What we now see is the request that you just made in its entirety!
 
 Look [here](http://www.happstack.com/docs/happstack-server-7.0.0/doc/html/happstack-server/Happstack-Server-Internal-Types.html#t:Request) to see which methods we can use to dissect a request.
 
