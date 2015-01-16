@@ -30,7 +30,7 @@ Now, let's run the example. When the server is running, we can now visit the pag
 
 We see nothing because we are asking for the query parameters from the `Request`. This request has none, though.
 
-Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?recipe=chocolate,peanutbutter,happiness`.
+Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happiness=chocolate,peanutbutter`.
 
 What do you see? The truth? Me too.
 
