@@ -17,8 +17,6 @@ reqExample =
       ok $ toResponse $ show req
 ```
 
-(We stuff the value of `askRq` into `req`, as `askRq` will return the type `m0 Request`, which unfortunately we cannot call `show` on :sob:)
-
 This example can be run in Happstack with the following `main` method:
 
 ```
