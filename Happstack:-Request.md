@@ -14,10 +14,10 @@ In the server, we can ask for the request with the method `askRq`. Here is a sim
 reqExample :: ServerPartT IO Response
 reqExample =
    do req <- askRq
-      ok $ toResponse $ rqQuery req
+      ok $ toResponse $ show req
 ```
 
-(We stuff the value of `askRq` into `req`, as `askRq` will return the type `m0 Request`, which unfortunately we cannot call `rqQuery` on :sob:)
+(We stuff the value of `askRq` into `req`, as `askRq` will return the type `m0 Request`, which unfortunately we cannot call `show` on :sob:)
 
 This example can be run in Happstack with the following `main` method:
 
@@ -32,15 +32,9 @@ main = do
            ]
 ```
 
-Now, let's run the example. When the server is running, we can now visit the page `http://localhost:8000/example/`. What do we see? Nothing! Fantastic!
+Now, let's run the example. When the server is running, we can now visit the page `http://localhost:8000/example/`.
 
-We see nothing because we are asking for the query parameters from the `Request`. This request has none, though.
-
-Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happiness=chocolate,peanutbutter`.
-
-What do you see? The truth? Me too.
-
-To takeaway: The 'current' `Request` can always be accessed.
+What we now see is the request you just made, in its entirety! There's quite a lot of information there, but it will soon become easy to understand.
 
 ### Anatomy of the `Request`
 rqSecure
@@ -57,3 +51,19 @@ rqVersion
 rqHeaders
 rqBody
 rqPeer
+
+
+
+
+
+
+What do we see? Nothing! Fantastic!
+
+We see nothing because we are asking for the query parameters from the `Request`. This request has none, though.
+
+Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happiness=chocolate,peanutbutter`.
+
+What do you see? The truth? Me too.
+
+To takeaway: The 'current' `Request` can always be accessed.
+
