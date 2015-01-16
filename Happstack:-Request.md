@@ -38,6 +38,8 @@ Now, revisit the server, but use the URL `http://localhost:8000/graph-fb/?happin
 
 What do you see? The truth? Me too.
 
+To takeaway: The 'current' `Request` can always be accessed.
+
 ### Anatomy of the `Request`
 rqSecure
 rqMethod
