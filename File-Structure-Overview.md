@@ -10,7 +10,7 @@
   + GraphResponse.hs: function that returns timetable or grid page
   + MakeElements.hs: a collection of funtions that are used to create various types of html tags.
   + MasterTemplate.hs: creates a skeletal structure of the html page used for both planner and timetable
-  + Scripts.hs : two seperate functions for creating all <script> tags for planner and timetable pages
+  + Scripts.hs : two seperate functions for creating all script tags for planner and timetable pages
   + Server.hs: instantiates the server
 + JS
   + Common
