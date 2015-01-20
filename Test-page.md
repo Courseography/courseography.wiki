@@ -1,1 +1,0 @@
-/home/cynic/iansb@cs.toront.edu/Ian-6.jpg
