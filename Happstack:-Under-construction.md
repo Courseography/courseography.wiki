@@ -10,12 +10,11 @@ Let's begin understanding Happstack by simply sending a string, 'Hello World' to
 
 ***
 
-### Example:
+### Example
 ```
-{-# LANGUAGE OverloadedStrings, ScopedTypeVariables #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Main where
-import Control.Monad    (msum)
 import Happstack.Server
 
 exampleString :: String
@@ -25,7 +24,7 @@ main :: IO ()
 main = simpleHTTP nullConf $ ok exampleString
 ```
 
-### Dissection:
+### Dissection
 Once you have completed the example, run the file (let's suppose it's saved as 'sever.hs') by executing the command `runhaskell server.hs`. When we visit the URL `http://localhost:8000/` we should see the words "Hello World!"! Great Success!
 
 In order to send the string "Hello World!" to the user, we see that we need to do quite a few things. Let's understand the types of this example.
