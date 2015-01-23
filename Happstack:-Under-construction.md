@@ -26,10 +26,15 @@ main = simpleHTTP nullConf $ ok exampleString
 ```
 
 ### Dissection:
+Once you have completed the example, run the file (let's suppose it's saved as 'sever.hs') by executing the command `runhaskell server.hs`. When we visit the URL `http://localhost:8000/` we should see the words "Hello World!"! Great Success!
+
 In order to send the string "Hello World!" to the user, we see that we need to do quite a few things. Let's understand the types of this example.
 
 ##### `main :: IO ()`
+    .
 ##### `simpleHTTP`
+    .
 ##### `ok`
+    .
 
 ***
