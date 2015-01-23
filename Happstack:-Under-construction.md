@@ -33,11 +33,11 @@ In order to send the string "Hello World!" to the user, we see that we need to d
 ##### main :: IO ()
 
     The main method in our server.hs works just as it does in any other Haskell program. Any actions in the body of the function must also be of the IO monad type. For instance, let's suppose that we wanted to print out a message when the main method was run to tell us that the server is ready. The main method would look like this:
-
+```
     main :: IO ()
     main = print "Server is starting." >>
            (simpleHTTP nullConf $ ok exampleString)
-
+```
 ##### `simpleHTTP`
     .
 ##### `ok`
