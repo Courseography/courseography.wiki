@@ -8,6 +8,8 @@ Developing Courseography on Happstack is a unique and excellent experience. Howe
 
 Let's begin understanding Happstack by simply sending a string, 'Hello World' to the user when the user sends a request to the server.
 
+***
+
 ### Example:
 ```
 {-# LANGUAGE OverloadedStrings, ScopedTypeVariables #-}
@@ -29,3 +31,5 @@ In order to send the string "Hello World!" to the user, we see that we need to d
 #### `main :: IO ()`
 #### `simpleHTTP`
 #### `ok`
+
+***
