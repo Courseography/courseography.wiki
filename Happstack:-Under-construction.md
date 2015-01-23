@@ -28,8 +28,8 @@ main = simpleHTTP nullConf $ ok exampleString
 ### Dissection:
 In order to send the string "Hello World!" to the user, we see that we need to do quite a few things. Let's understand the types of this example.
 
-#### `main :: IO ()`
-#### `simpleHTTP`
-#### `ok`
+##### `main :: IO ()`
+##### `simpleHTTP`
+##### `ok`
 
 ***
