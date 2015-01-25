@@ -42,7 +42,7 @@ main = do
 
 ### Dissection
 #### app
-Every Facebook application has an ID and a secret. **It is imperative that you do not share your secret with anybody other than the developers of the application.** Think of the secret as the password for the application. The ID and the secret must be inserted here in order to verify that your application is making the request.
+Every Facebook application has an ID and a secret. **It is imperative that you do not share your secret with anybody other than the developers of the application.** Think of the secret as the password for the application. The ID and the secret must be inserted here in order for Facebook to verify that your application is making the request.
 
 #### perms
 This variable represents a list of the permissions that your application is requesting.
@@ -51,5 +51,17 @@ This variable represents a list of the permissions that your application is requ
 The url is the URL that the user will be redirected to once they have authorized your application.
 
 #### withManager
+`withManager` keeps connections within the call to `withManager` alive with something called a `Manager`. It is likely that the Facebook action that is being performed will send a request to Facebook and wait for a response, and as such we need to keep the connection alive.
+
+The type declaration of `withManager` is `ResourceIO m => (Manager -> ResourceT m a) -> m a`. `withManager` provides a `Manager` to the function `ResourceIO m => (Manager -> ResourceT m a)` and releases it once the function has finished. It then outputs a `ResourceIO m => m a`.
+
 #### FB.runFacebookT
+FB.runFacebookT runs a computation in the FacebookT monad transformer with the provided credentials. This means that FB.runFacebookT runs desired actions with a connection to Facebook with your application's credentials (ID and secret) so that actions such as Graph API queries can be performed.
+
+The type declaration of FB.runFacebookT is `:: Credentials -> Manager -> FacebookT Auth m a -> m a`. The first parameter is the credentials for the application, as the above example does with `app`. The second parameter is a `Manager`, as the above example does with `withManager`. The third parameter is a computation that outputs something of type `FacebookT Auth m a`.
+
 #### FB.getUserAccessTokenStep1
+FB.getUserAccessTokenStep1 creates the URL that the user is sent to, and is generated from the RedirectUrl and the Permissions. The type of FB.getUserAccessTokenStep1 is `Monad m => RedirectUrl -> [Permission] -> FacebookT Auth m Text`. Notice that we can run this in the FB.runFacebookT function as FB.getUserAccessTokenStep1 outputs something of type `FacebookT Auth m Text`. The function FB.getUserAccessTokenStep1 also takes in a list of permissions (`perms`) and a RedirectUrl (url). The url must be under the registered domain in your Facebook application, and is where Facebook will redirect your user once they have authenticated your application.
+
+#### FB.runFacebookT revisted
+FB.runFacebookT runs FB.getUserAccessTokenStep1, and pulls the Text object from the FacebookT Auth m Text object. This is then returned as an IO String, which is used in the main method when the server starts. Upon visiting a specified route, the user will be redirected to this URL (the Facebook URL, not the redirect URL) using `seeOther`.
