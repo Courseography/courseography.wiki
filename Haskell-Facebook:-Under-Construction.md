@@ -5,6 +5,8 @@ When developing a web application, the developers have the opportunity to connec
 For this guide, you will need to install `fb`.
 
 ### Example
+This example will demonstrate how to redirect a user to Facebook to authorize the use of our application. This is the first step in the oAuth procedure. The user will authorize the application through Facebook, and then Facebook will redirect the user to a specific URL in our application with a query parameter that is a unique code. This code will then be used to retrieve a user access token, which will allow us to access the user's Facebook information.
+
 ```
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -13,11 +15,7 @@ import Happstack.Server
 import qualified Facebook as FB
 import qualified Data.ByteString.Char8 as BS
 import Network.HTTP.Conduit (withManager)
-import Control.Monad.IO.Class  (liftIO)
-import Control.Monad    (msum)
-
-args :: String -> FB.Argument
-args code = ("code", BS.pack code)
+import qualified Data.Text as T
 
 app :: FB.Credentials
 app = FB.Credentials "localhost" "INSERT_APP_ID" "INSERT_SECRET"
@@ -25,26 +23,27 @@ app = FB.Credentials "localhost" "INSERT_APP_ID" "INSERT_SECRET"
 url :: FB.RedirectUrl
 url = "http://localhost:8000/get-email"
 
-getEmail :: String -> ServerPart Response
-getEmail code = liftIO $ retrieveFBData code
+perms :: [FB.Permission]
+perms = ["user_about_me", "email"]
 
-fbAuth1Url :: String
-fbAuth1Url = "https://www.facebook.com/dialog/oauth?client_id=442286309258193&redirect_uri=http://localhost:8000/get-email"
-
-retrieveFBData :: String -> IO Response
-retrieveFBData code = withManager $ \manager -> FB.runFacebookT app manager $ do
-        token <- FB.getUserAccessTokenStep2 url [args code]
-        u <- FB.getUser "me" [] (Just token)
-        return $ toResponse (FB.userEmail u)
+retrieveFBData :: IO String
+retrieveFBData = withManager $ \manager -> FB.runFacebookT app manager $ do
+        fbAuthUrl <- FB.getUserAccessTokenStep1 url perms
+        return $ T.unpack fbAuthUrl
 
 testString :: String
 testString = "test-string"
 
 main :: IO ()
-main = simpleHTTP nullConf $ 
-    msum [ dir "test" $ seeOther fbAuth1Url $ toResponse testString,
-           dir "get-email" $ look "code" >>= getEmail
-         ]
+main = do
+  redirectStr <- retrieveFBData
+  simpleHTTP nullConf $ seeOther redirectStr $ toResponse testString
 ```
 
 ### Dissection
+#### app
+#### perms
+#### url
+#### withManager
+#### FB.runFacebookT
+#### FB.getUserAccessTokenStep1
