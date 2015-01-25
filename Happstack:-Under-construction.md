@@ -46,14 +46,9 @@ As mentioned above, `simpleHTTP` has the type declaration `ToMessage a => Conf -
 The interesting part of `simpleHTTP` is the type of the input, which is of the type ServerPartT IO a, where a is of the typeclass ToMessage.
 
 ##### `ok`
-To understand precisely the purpose of `ok`. `ok` is used to set the response code of the response. Let's explore this idea by modifying replacing `ok` with something similar in our main method. Try out this new main method:
-```
-    main :: IO ()
-    main = simpleHTTP nullConf $ notFound exampleString
-```
-Now run the server, and visit `localhost:8000`. It should look familiar, but when you enter the developer console (by, perhaps, pressin F12 on your keyboard) you will find a surprise. You're probably very familiar with this surprise, it's a 404 error, the content was not found. `ok` does something similar, and responds with an error code `200`, which tells the browser that the server had no problem serving the requested content.
+`ok` is used to set the response code of the response. A response code that you've likely seen before is 404, which means that the server could not find anything that matched the Request-URI. The response code of `ok` is not 404, but rather 200. You have seen responses with this code many times. It means that the server succeeded in responding to your request. [Here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) is a good list of response code definitions.
 
-The type of `ok` is `FilterMonad Response m => a -> m a`. This is expected for many of the functions that set response codes. It means that it will take in an `a` (anything) and output an `a` that is of the type `FilterMonad Response`. 
+`ok` also produces a `Response` from the input. Let's explore this. The type of `ok` is `FilterMonad Response m => a -> m a`. This is the expected type declaration for many of the functions that set response codes. It means that it will take in an `a` (anything) and output an `a` that is of the type `FilterMonad Response`. 
 
 This means that in our example above, we are feeding in something of the type `FilterMonad Response` (the `ok` output) to a function that takes `ServerPartT IO a` as input. How do these two match up?
 ...
