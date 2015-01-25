@@ -48,10 +48,60 @@ The interesting part of `simpleHTTP` is the type of the input, which is of the t
 ##### `ok`
 `ok` is used to set the response code of the response. A response code that you've likely seen before is 404, which means that the server could not find anything that matched the Request-URI. The response code of `ok` is not 404, but rather 200. You have seen responses with this code many times. It means that the server succeeded in responding to your request. [Here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) is a good list of response code definitions.
 
-`ok` also produces a `Response` from the input. Let's explore this. The type of `ok` is `FilterMonad Response m => a -> m a`. This is the expected type declaration for many of the functions that set response codes. It means that it will take in an `a` (anything) and output an `a` that is of the type `FilterMonad Response`. 
+`ok` also produces a `Response` from the input. Let's explore this. The type of `ok` is `FilterMonad Response m => a -> m a`. This is the expected type declaration for many of the functions that set response codes. It means that it will take in an `a` (anything) and output an `a` that is an instance of `FilterMonad Response`. 
 
 This means that in our example above, we are feeding in something of the type `FilterMonad Response` (the `ok` output) to a function that takes `ServerPartT IO a` as input. How do these two match up?
 
-Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basically run/perform operations on a response. So why can we use something of type `FilterMonad Response`? It turns out that `ServerPartT` implements `FilterMonad Response`.
-...
+Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basically run/perform operations on a response. So why can we use something of the class `FilterMonad Response`? It turns out that `ServerPartT` implements `FilterMonad Response`, so we are safe to use an instance of `FilterMonad Response` here.
+
+What about IO?
+
+#### {-# LANGUAGE OverloadedStrings #-}
+***
+
+Now we know how to set up the server to respond to any request with a response. Websites often have more than one page, which users can often request by typing in different URLs. In this next section, we direct our attention to something called 'Route Filtering'. In 'Route Filtering', the server provides different responses to different URLs, or 'routes'.
+
+Let's jump right into an example:
+
+***
+
+### Example
+Suppose we have a website and we want users to be able to visit two different web pages with the URLs
+* `localhost:8000/dogs`
+* `localhost:8000/cats`
+
+Our server would look something like this:
+
+```
+{-# LANGUAGE OverloadedStrings #-}
+
+module Main where
+import Happstack.Server
+import Control.Monad    (msum)
+
+dogString :: String
+dogString = "Woof."
+
+catString :: String
+catString = "Meow."
+
+main :: IO ()
+main = simpleHTTP nullConf $  
+       msum [ dir "dog" $ ok dogString,
+              dir "cat" $ ok catString
+            ]
+```
+
+Visit the URLs `localhost:8000/dog` and `localhost:8000/cat`. You should see the corresponding translation for 'Hello'.
+
+### Dissection
+
+#### `msum`
+
+Since we're creating multiple `Serverpart`s and we want to use them all as the parameter for the `simpleHTTP` function, we need to somehow combine each of them into one entity. For this task, we use `msum`, which has a type declaration of `MonadPlus m => [m a] -> m a`. MonadPlus is a typeclass that provides choice and failure. This is fundamental in route filtering as we need to be able to match a specific response to a specific filter. ServerPartT implements `MonadPlus`, so simpleHTTP will be able to take the result of msum as its input.
+
+When the user sends a request, the server will need to match a particular response to that request. `msum` will go through each entry in its list from top to bottom, and will test each entry to see if its pattern matches the requested URL. In our example, the server tries to match the URL against 'dog' first, and if that fails, it matches the URL against 'cat'. Should that fail, the server responds with the native Happstack 404 error, as expected.
+
+#### `dir`
+
 ***
