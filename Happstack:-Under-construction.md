@@ -103,5 +103,26 @@ Since we're creating multiple `Serverpart`s and we want to use them all as the p
 When the user sends a request, the server will need to match a particular response to that request. `msum` will go through each entry in its list from top to bottom, and will test each entry to see if its pattern matches the requested URL. In our example, the server tries to match the URL against 'dog' first, and if that fails, it matches the URL against 'cat'. Should that fail, the server responds with the native Happstack 404 error, as expected.
 
 #### `dir`
+`dir` simply pops an element off of the requested URL (for instance "dog in `localhost:8000/dog`) and checks if it matches the input string ("cat" or "dog" from out example). Should it match, it runs the subsequent handler, which in our case would be `ok dogString` for `localhost:8000/dog`. If our URL were extended to `localhost:8000/dog/wolf`, we would receive a 404 error. This is because there is no URL that matches `/dog/wolf` on the server. The server will match 'dog' with its corresponding entry in the list passed into `msum`, however the server will only call the `ok dogString` handler if every filter in the URL has been matched. This is why the string 'dog' can be matched in our above example, but 'dog/wolf' cannot. In order to be able to handle 'dog/wolf', we need to add in another `dir`.
+
+Let's take a look at an example where we can handle the URL `localhost:8000/dog/wolf`. let's modify our main method to handle `/dog/wolf`:
+
+```
+main :: IO ()
+main = simpleHTTP nullConf $  
+      msum [ dir "dog" $ dir "wolf" $ ok dogString,
+             dir "cat" $ ok catString
+           ]
+```
+
+Notice that when the URL matches with "dog", the server then tries to match the URL with "wolf". The first call to `dir` will pop the first entry in the URL off the URL (in our case, it's `dog`) and try to match it with the call to `dir "dog"`. At this point, if the requested URL was `localhost:8000/dog`, the server would try to match the rest of the URL after "dog" with `wolf`- but there are no more filters after `dog`! So, our request to `localhost:8000/dog` fails.
+
+Should we request `localhost:8000/dog/wolf`, we will receive the English translation of the wolf 'hello', as expected. 
+
+Note that if the path contains more than one filters (e.g. `/dog/wolf`) then the subsequent handler must be a call to `dir`.
+
+The type declaration of dir is (ServerMonad m, MonadPlus m) => String -> m a -> m a. The first parameter is the filter to match on, and the second is something that is an instance of both `ServerMonad` and `MonadPlus`. 
+
+**Important Note:** a path that is provided to `dir` **cannot** include slashes (`/`).
 
 ***
