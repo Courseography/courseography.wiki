@@ -42,8 +42,14 @@ main = do
 
 ### Dissection
 #### app
+Every Facebook application has an ID and a secret. **It is imperative that you do not share your secret with anybody other than the developers of the application.** Think of the secret as the password for the application. The ID and the secret must be inserted here in order to verify that your application is making the request.
+
 #### perms
+This variable represents a list of the permissions that your application is requesting.
+
 #### url
+The url is the URL that the user will be redirected to once they have authorized your application.
+
 #### withManager
 #### FB.runFacebookT
 #### FB.getUserAccessTokenStep1
