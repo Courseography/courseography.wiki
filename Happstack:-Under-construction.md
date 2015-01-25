@@ -35,7 +35,7 @@ The main method in our server.hs works just as it does in any other Haskell prog
 
 ```
     main :: IO ()
-    main = print "Server is starting." 
+    main = print "Server is starting." >>
            (simpleHTTP nullConf $ ok exampleString)
 ```
 
