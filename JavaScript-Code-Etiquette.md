@@ -1,5 +1,15 @@
 #JavaScript Coding Style Guide#
 
+### `if` blocks/braces ###
+If blocks should be of the form
+```
+if (condition) {
+    ...
+} else {
+    ....
+}
+````
+
 ###`'use-strict';`###
 The use-strict statement at the top of a function is absolutely necessary. The use-strict statement lies underneath the function declaration, and has a blank line following it. It tells the compiler not to be lenient with the JavaScript code, which can be the first line of defence against syntactically incorrect or buggy code.
 
