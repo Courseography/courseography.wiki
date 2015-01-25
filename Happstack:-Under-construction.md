@@ -51,5 +51,7 @@ The interesting part of `simpleHTTP` is the type of the input, which is of the t
 `ok` also produces a `Response` from the input. Let's explore this. The type of `ok` is `FilterMonad Response m => a -> m a`. This is the expected type declaration for many of the functions that set response codes. It means that it will take in an `a` (anything) and output an `a` that is of the type `FilterMonad Response`. 
 
 This means that in our example above, we are feeding in something of the type `FilterMonad Response` (the `ok` output) to a function that takes `ServerPartT IO a` as input. How do these two match up?
+
+Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basically run/perform operations on a response. So why can we use something of type `FilterMonad Response`? It turns out that `ServerPartT` implements `FilterMonad Response`.
 ...
 ***
