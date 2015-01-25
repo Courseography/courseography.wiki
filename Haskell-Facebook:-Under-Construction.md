@@ -40,8 +40,9 @@ testString :: String
 testString = "test-string"
 
 main :: IO ()
-main = simpleHTTP nullConf $ msum [ dir "test" $ seeOther fbAuth1Url $ toResponse testString,
-                                    dir "get-email" $ look "code" >>= getEmail
-                                  ]
+main = simpleHTTP nullConf $ 
+    msum [ dir "test" $ seeOther fbAuth1Url $ toResponse testString,
+           dir "get-email" $ look "code" >>= getEmail
+         ]
 
 ```
