@@ -4,6 +4,7 @@ When developing a web application, the developers have the opportunity to connec
 ## Getting Started
 For this guide, you will need to install `fb`.
 
+### Example
 ```
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -44,5 +45,6 @@ main = simpleHTTP nullConf $
     msum [ dir "test" $ seeOther fbAuth1Url $ toResponse testString,
            dir "get-email" $ look "code" >>= getEmail
          ]
-
 ```
+
+### Dissection
