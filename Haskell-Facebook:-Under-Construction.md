@@ -1,4 +1,4 @@
-# Interacting with Facebook through Haskell
+# Interacting with Facebook using Haskell
 When developing a web application, the developers have the opportunity to connect with the social networking website Facebook. This can allow users to option to provide the web application with information that they have shared with Facebook, and allow the web application to interact with the user's Facebook profile. This tutorial explores how to accomplish some of these tasks using the Haskell [fb](https://hackage.haskell.org/package/fb-0.7.5) library. This tutorial will not explain Facebook's Graph API, but rather explain how to interact with the Graph API using fb.
 
 ## Getting Started
