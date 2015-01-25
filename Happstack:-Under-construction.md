@@ -12,8 +12,6 @@ Let's begin understanding Happstack by simply sending a string, 'Hello World' to
 
 ### Example
 ```
-{-# LANGUAGE OverloadedStrings #-}
-
 module Main where
 import Happstack.Server
 
@@ -54,9 +52,6 @@ This means that in our example above, we are feeding in something of the type `F
 
 Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basically run/perform operations on a response. So why can we use something of the class `FilterMonad Response`? It turns out that `ServerPartT` implements `FilterMonad Response`, so we are safe to use an instance of `FilterMonad Response` here.
 
-What about IO?
-
-#### {-# LANGUAGE OverloadedStrings #-}
 ***
 
 Now we know how to set up the server to respond to any request with a response. Websites often have more than one page, which users can often request by typing in different URLs. In this next section, we direct our attention to something called 'Route Filtering'. In 'Route Filtering', the server provides different responses to different URLs, or 'routes'.
@@ -73,8 +68,6 @@ Suppose we have a website and we want users to be able to visit two different we
 Our server would look something like this:
 
 ```
-{-# LANGUAGE OverloadedStrings #-}
-
 module Main where
 import Happstack.Server
 import Control.Monad    (msum)
