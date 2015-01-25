@@ -53,6 +53,7 @@ This means that in our example above, we are feeding in something of the type `F
 Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basically run/perform operations on a response. So why can we use something of the class `FilterMonad Response`? It turns out that `ServerPartT` implements `FilterMonad Response`, so we are safe to use an instance of `FilterMonad Response` here.
 
 ***
+## Route Filtering
 
 Now we know how to set up the server to respond to any request with a response. Websites often have more than one page, which users can often request by typing in different URLs. In this next section, we direct our attention to something called 'Route Filtering'. In 'Route Filtering', the server provides different responses to different URLs, or 'routes'.
 
@@ -117,5 +118,40 @@ Note that if the path contains more than one filters (e.g. `/dog/wolf`) then the
 The type declaration of dir is (ServerMonad m, MonadPlus m) => String -> m a -> m a. The first parameter is the filter to match on, and the second is something that is an instance of both `ServerMonad` and `MonadPlus`. 
 
 **Important Note:** a path that is provided to `dir` **cannot** include slashes (`/`).
+
+***
+## Serving Directory Content (Static Files)
+
+Route Filtering to match URLs to corresponding responses is incredibly useful. Some responses, like an HTML page, might require additional files from the server, for instance a CSS or JavaScript file. Up until now, we have not yet learned how to access files from a specific directory. Let's explore this with another example:
+
+***
+### Example
+```
+module Main where
+import Happstack.Server
+import Control.Monad    (msum)
+
+staticDirectory :: String
+staticDirectory = "/home/cynic/4/courseography"
+
+main :: IO ()
+main = simpleHTTP nullConf $ serveDirectory EnableBrowsing [] staticDirectory
+```
+
+Note that you must change `staticDirectory` to some directory on your personal computer.
+
+Now, visit `localhost:8000`. You should be able to see all of your directory contents!
+
+### Dissection
+#### serveDirectory
+The type declaration of serveDirectory is `(WebMonad Response m, ServerMonad m, FilterMonad Response m, MonadIO m, MonadPlus m)	=> Browsing -> [FilePath] -> FilePath -> m Response`.
+
+The first parameter takes in either `EnableBrowsing` or `DisableBrowsing`. With `EnableBrowsing`, the user can browse the entire directory. It is advised to not use this option. `DisableBrowsing` simply denies the user permission to browse the directory. 
+
+The second parameter is a list of index files (for instance, visiting some directories of some websites will default to a page called 'index.html'). The server looks through the list from left to right, and chooses the first index file that works. Note that the directory contents will no longer be viewable from `localhost:8000` if there exists an index file in this list that can be served. In this case, should `EnableBrowsing` be set, one can venture into the directory `localhost:8000/hs` and view the directory contents of `courseography/hs`. Again, if `DisableBrowsing` is set, the user cannot go to `localhost:8000/hs`. In our above example, the list is empty. This means that the server will not look for any index files, and show the directory contents no matter what.
+
+The third parameter is the path of the directory that is being served.
+
+The output of `serveDirectory` is a `Response` that implements the classes `WebMonad Response m, ServerMonad m, FilterMonad Response m, MonadIO m, MonadPlus m`.  
 
 ***
