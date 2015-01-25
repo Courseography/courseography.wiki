@@ -2,7 +2,9 @@
 When developing a web application, the developers have the opportunity to connect with the social networking website Facebook. This can allow users to option to provide the web application with information that they have shared with Facebook, and allow the web application to interact with the user's Facebook profile. This tutorial explores how to accomplish some of these tasks using the Haskell [fb](https://hackage.haskell.org/package/fb-0.7.5) library. This tutorial will not explain Facebook's Graph API, but rather explain how to interact with the Graph API using fb.
 
 ## Getting Started
-For this guide, you will need to install `fb`.
+For this guide, you will need to install `fb`, and you will need a Facebook application.
+
+Let's get started by jumping into an example that will request your user to authenticate your application.
 
 ### Example
 This example will demonstrate how to redirect a user to Facebook to authorize the use of our application. This is the first step in the oAuth procedure. The user will authorize the application through Facebook, and then Facebook will redirect the user to a specific URL in our application with a query parameter that is a unique code. This code will then be used to retrieve a user access token, which will allow us to access the user's Facebook information.
