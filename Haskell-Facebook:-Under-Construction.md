@@ -28,8 +28,8 @@ url = "http://localhost:8000/get-email"
 perms :: [FB.Permission]
 perms = ["user_about_me", "email"]
 
-retrieveFBData :: IO String
-retrieveFBData = withManager $ \manager -> FB.runFacebookT app manager $ do
+retrieveAuthURL :: IO String
+retrieveAuthURL = withManager $ \manager -> FB.runFacebookT app manager $ do
         fbAuthUrl <- FB.getUserAccessTokenStep1 url perms
         return $ T.unpack fbAuthUrl
 
@@ -38,7 +38,7 @@ testString = "test-string"
 
 main :: IO ()
 main = do
-  redirectStr <- retrieveFBData
+  redirectStr <- retrieveAuthURL
   simpleHTTP nullConf $ seeOther redirectStr $ toResponse testString
 ```
 
@@ -67,3 +67,63 @@ FB.getUserAccessTokenStep1 creates the URL that the user is sent to, and is gene
 
 #### FB.runFacebookT revisted
 FB.runFacebookT runs FB.getUserAccessTokenStep1, and pulls the Text object from the FacebookT Auth m Text object. This is then returned as an IO String, which is used in the main method when the server starts. Upon visiting a specified route, the user will be redirected to this URL (the Facebook URL, not the redirect URL) using `seeOther`.
+
+***
+
+## Getting some user information
+Now that the user has authenticated your application, let's retrieve some of the information that they have authenticated our application to retrieve.
+
+### Example
+Let's go through an example that will display the user's email in the browser.
+
+The code would look something like this:
+```
+{-# LANGUAGE OverloadedStrings #-}
+
+module Main where
+import Happstack.Server
+import qualified Facebook as FB
+import qualified Data.ByteString.Char8 as BS
+import Network.HTTP.Conduit (withManager)
+import qualified Data.Text as T
+import Control.Monad.IO.Class  (liftIO)
+import Control.Monad    (msum)
+
+args :: String -> FB.Argument
+args code = ("code", BS.pack code)
+
+app :: FB.Credentials
+app = FB.Credentials "localhost" "INSERT_APP_ID" "INSERT_SECRET"
+
+url :: FB.RedirectUrl
+url = "http://localhost:8000/get-email"
+
+perms :: [FB.Permission]
+perms = ["user_about_me", "email"]
+
+testString :: String
+testString = "test-string"
+
+main :: IO ()
+main = do
+  x <- retrieveAuthURL
+  simpleHTTP nullConf $ msum [ dir "auth" $ seeOther x $ toResponse testString,
+                               dir "test" $ look "code" >>= getEmail
+                             ]
+
+getEmail :: String -> ServerPart Response
+getEmail code = liftIO $ retrieveFBData code
+
+retrieveAuthURL :: IO String
+retrieveAuthURL = withManager $ \manager -> FB.runFacebookT app manager $ do
+        fbAuthUrl <- FB.getUserAccessTokenStep1 url perms
+        return $ T.unpack fbAuthUrl
+
+retrieveFBData :: String -> IO Response
+retrieveFBData code = withManager $ \manager -> FB.runFacebookT app manager $ do
+        token <- FB.getUserAccessTokenStep2 url [args code]
+        user <- FB.getUser "me" [] (Just token)
+        return $ toResponse (FB.userEmail user)
+```
+
+### Dissection
