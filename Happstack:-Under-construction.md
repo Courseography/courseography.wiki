@@ -8,6 +8,7 @@ Developing Courseography on Happstack is a unique and excellent experience. Howe
 1. [Getting Started](#getting-started)
 2. [Route Filtering](#route-filtering)
 3. [Serving Directory Content](#serving-directory-content-static-files)
+4. [Retrieving Query Parameters](#retrieving-query-parameters)
 
 ## Getting Started
 
@@ -158,5 +159,38 @@ The second parameter is a list of index files (for instance, visiting some direc
 The third parameter is the path of the directory that is being served.
 
 The output of `serveDirectory` is a `Response` that implements the classes `WebMonad Response m, ServerMonad m, FilterMonad Response m, MonadIO m, MonadPlus m`.  
+
+***
+
+## Retrieving Query Parameters
+It will often be the case that the client wishes to send a request with more precise constraints, but cannot express this in the hierarchical path structure. For instance, the client may wish to pass arguments to the server so that the server can query a database for those arguments.
+
+Query parameters are the perfect tool for the job. Query parameters are part of the URL, and go after a question mark (`?`). The format of a query string (a string of query parameters) is something like: `localhost:8000/kitty?dog=woof&cat=meow`. Here we have two query parameters, `cat` and `dog`, with their corresponding values `woof` and `meow`. Let's see how we can retrieve these values from the URL within our server.
+
+### Example
+```
+module Main where
+import Happstack.Server
+import Control.Monad    (msum)
+
+dogString :: String
+dogString = "Woof."
+
+catString :: String
+catString = "Meow."
+
+main :: IO ()
+main = simpleHTTP nullConf $  
+       msum [ dir "puppy" $ look "dog" >>= ok,
+              dir "kitty" $ look "cat" >>= ok
+            ]
+```
+When we visit the URL `http://localhost:8000/kitty?cat=meow`, we see the value corresponding to the query parameter `cat`, which is `meow`. If we go to `http://localhost:8000/puppy?dog=woof`, we see `woof`!
+
+### Dissection
+#### `look`
+`look` will search the query string for the parameter that it takes as input, and produce a string of the value that corresponds to that input string in the query string.
+
+The type declaration of `look` is `(Functor m, Monad m, HasRqData m) => String -> m String`. The first parameter, as mentioned above, is the query parameter whose value we wish to know. The output is a string that is of the class `(Functor m, Monad m, HasRqData m)`. The above example extracts the `String` from the `(Functor m, Monad m, HasRqData m) => m String`, so we are left with a `String` that we can pass to `ok`.
 
 ***
