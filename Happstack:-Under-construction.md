@@ -173,12 +173,6 @@ module Main where
 import Happstack.Server
 import Control.Monad    (msum)
 
-dogString :: String
-dogString = "Woof."
-
-catString :: String
-catString = "Meow."
-
 main :: IO ()
 main = simpleHTTP nullConf $  
        msum [ dir "puppy" $ look "dog" >>= ok,
