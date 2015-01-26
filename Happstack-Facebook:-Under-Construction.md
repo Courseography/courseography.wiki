@@ -108,7 +108,7 @@ main :: IO ()
 main = do
   x <- retrieveAuthURL
   simpleHTTP nullConf $ msum [ dir "auth" $ seeOther x $ toResponse testString,
-                               dir "test" $ look "code" >>= getEmail
+                               dir "get-email" $ look "code" >>= getEmail
                              ]
 
 getEmail :: String -> ServerPart Response
@@ -127,3 +127,16 @@ retrieveFBData code = withManager $ \manager -> FB.runFacebookT app manager $ do
 ```
 
 ### Dissection
+#### FB.getUserAccessTokenStep2
+FB.getUserAccessTokenStep2 is similar to the aforementioned FB.getUserAccessTokenStep1. This step will send the 'code' that was retrieved in the URL query parameters from FB.getuserAccessTokenStep1 to Facebook and receive the user access token as the response.
+
+The type declaration of FB.getUserAccessTokenStep2 is `ResourceIO m => RedirectUrl -> [Argument] -> FacebookT Auth m UserAccessToken`. This is, again, similar to FB.getUserAccessTokenStep1. The first parameter is the RedirectUrl, and is *exactly* the same as the URL the was put into the call to FB.getUserAccessTokenStep1. The second parameter are the query parameters which include the 'code' parameter that was fetched from FB.getUserAccessTokenStep1. The only item of the [Argument] parameter should be a list with one tuple that contains the string "code" as the first item of the tuple, and the actual code as the second item. FB.getUserAccessTokenStep2 then outputs the user access token, if successful. Huzzah!
+
+#### FB.getUser
+FB.getUser is another action that produces something of type `FacebookT Auth m a`, where `a` happens to be a `User` in this instance. Our above function extracts the `User` object from the action.
+
+The type declaration for FB.getUser is `UserId -> [Argument] -> Maybe UserAccessToken -> FacebookT Auth m User`. The first parameter, `UserId`, can be any user's Facebook ID. The use of "me" can be found on the [Facebook Developer website](https://developers.facebook.com/docs/graph-api/using-graph-api/v2.2). The second parameter is a list of the arguments that you want to pass to the Facebook Graph API. The third argument is the user access token that was previously retrieved.
+
+#### FB.userEmail
+FB.userEmail simply returns the input user's email as `Text`. Other attributes of users can be found [here](https://hackage.haskell.org/package/fb-0.7.5/docs/Facebook.html#t:User).
+***
