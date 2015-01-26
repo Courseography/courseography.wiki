@@ -4,7 +4,12 @@ Happstack is the web application framework that Courseography is built on. A web
 
 Developing Courseography on Happstack is a unique and excellent experience. However, due to the strong static type system of Haskell, the successful Happstack developer requires a good arsenal of prerequisite knowledge. This guide will provide that arsenal.
 
-## Getting started
+### Table of contents
+1. [Getting Started](#Getting-Started)
+2. [Route Filtering]
+3. [Serving Directory Content]
+
+## Getting Started
 
 Let's begin understanding Happstack by simply sending a string, 'Hello World' to the user when the user sends a request to the server.
 
