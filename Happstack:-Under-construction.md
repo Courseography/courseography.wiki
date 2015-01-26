@@ -7,7 +7,7 @@ Developing Courseography on Happstack is a unique and excellent experience. Howe
 ### Table of contents
 1. [Getting Started](#getting-started)
 2. [Route Filtering](#route-filtering)
-3. [Serving Directory Content](
+3. [Serving Directory Content](#serving-directory-content-static-files)
 
 ## Getting Started
 
