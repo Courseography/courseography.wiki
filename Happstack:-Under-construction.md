@@ -46,7 +46,7 @@ The type declaration of `print` is `Show a => a -> IO ()`, which means that the 
 ##### `simpleHTTP`
 As mentioned above, `simpleHTTP` has the type declaration `ToMessage a => Conf -> ServerPartT IO a -> IO ()`. The `Conf` part is not important to us now, for now we can just think of it as the reason when we visit the URL `localhost:8000` we interact with the server.
 
-The interesting part of `simpleHTTP` is the type of the input, which is of the type ServerPartT IO a, where a is of the typeclass ToMessage.
+The interesting part of `simpleHTTP` is the type of the input, which is of the type `ServerPartT IO a`, where `a` is of the typeclass `ToMessage`.
 
 ##### `ok`
 `ok` is used to set the response code of the response. A response code that you've likely seen before is 404, which means that the server could not find anything that matched the Request-URI. The response code of `ok` is not 404, but rather 200. You have seen responses with this code many times. It means that the server succeeded in responding to your request. [Here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) is a good list of response code definitions.
