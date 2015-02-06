@@ -57,7 +57,7 @@
     + rect.py: class for converting svg course rectangles to haskell equivelant
     + region.py: class for converting svg course regions to haskell equivelant
     + svg_parser.py: uses previous files to convert graph_regions.svg into haskell equivelant(SVGGen.hs).
-  +Web_parsing
+  + Web_parsing
     + calendarParser.py: parsed artsci calendar with outdated HTMLParser library
     + dcsTimeTableParser.py: adds information about the department of computer science's timetable from master.xlsx since the artsci calendar is out of date.
     + enrolParser.py: finds out number of people enrolled in each course
