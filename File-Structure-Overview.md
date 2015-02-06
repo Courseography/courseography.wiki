@@ -5,10 +5,10 @@
     + data80.sqlite3
     + database.hs: instantiates database that holds courses. Converts json information created by web-parsing into sqlite database objects.
   + AboutResponse.hs: function that returns the "About" html page
-  + CssGen.hs: Creates css files for all pages
+  + CssGen.hs: Creates css files for all pages.
   + Database.hs: data types used to represent courses in database. 
-  + GraphResponse.hs: function that returns timetable or grid page
-  + MakeElements.hs: a collection of funtions that are used to create various types of html tags.
+  + GraphResponse.hs: function that returns timetable or grid page.
+  + MakeElements.hs: a collection of funtions that are used to create various types of html tags, also contains links to css files used by each page.
   + MasterTemplate.hs: creates a skeletal structure of the html page used for both planner and timetable
   + Scripts.hs : two seperate functions for creating all script tags for planner and timetable pages
   + Server.hs: instantiates the server
