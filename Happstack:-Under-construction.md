@@ -44,7 +44,7 @@ The type declaration of `print` is `Show a => a -> IO ()`, which means that the 
 ##### `simpleHTTP`
 As mentioned above, `simpleHTTP` has the type declaration `ToMessage a => Conf -> ServerPartT IO a -> IO ()`. The `Conf` part is not important to us now, for now we can just think of it as the reason when we visit the URL `localhost:8000` we interact with the server.
 
-The interesting part of `simpleHTTP` is the type of the input, which is of the type `ServerPartT IO a`, where `a` is of the typeclass `ToMessage`.
+The interesting part of `simpleHTTP` is the type of the input, which is of the type `ServerPartT IO a`, where `a` is of the typeclass `ToMessage`. 
 
 ##### `ok`
 `ok` is used to set the response code of the response. A response code that you've likely seen before is 404, which means that the server could not find anything that matched the Request-URI. The response code of `ok` is not 404, but rather 200. You have seen responses with this code many times. It means that the server succeeded in responding to your request. [Here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) is a good list of response code definitions.
@@ -96,6 +96,8 @@ When the user sends a request, the server will need to match a particular respon
 #### `dir`
 `dir` simply pops an element off of the requested URL (for instance "dog in `localhost:8000/dog`) and checks if it matches the input string ("cat" or "dog" from out example). Should it match, it runs the corresponding handler, which in our case would be `ok dogString` for `localhost:8000/dog`. If our URL were extended to `localhost:8000/dog/wolf`, we would receive a 404 error. This is because there is no URL that matches `/dog/wolf` on the server. The server will match 'dog' with its corresponding entry in the list passed into `msum`, however the server will only call the `ok dogString` handler if every filter in the URL has been matched. This is why the string 'dog' can be matched in our above example, but 'dog/wolf' cannot. In order to be able to handle 'dog/wolf', we need to add in another `dir`.
 
+The type declaration of dir is (ServerMonad m, MonadPlus m) => String -> m a -> m a. The first parameter is the filter to match on, and the second is something that is an instance of both `ServerMonad` and `MonadPlus`.
+
 Let's take a look at an example where we can handle the URL `localhost:8000/dog/wolf`.
 
 ```
@@ -109,10 +111,6 @@ main = simpleHTTP nullConf $
 Notice that when the URL matches with "dog", the server then tries to match the URL with "wolf". The first call to `dir` will pop the first entry in the URL off the URL (in our case, it's `dog`) and try to match it with the call to `dir "dog"`. At this point, if the requested URL was `localhost:8000/dog`, the server would try to match the rest of the URL after "dog" with `wolf`- but there are no more filters after `dog`! So, our request to `localhost:8000/dog` fails.
 
 Should we request `localhost:8000/dog/wolf`, we will receive the English translation of the wolf 'hello', as expected.
-
-The type declaration of dir is (ServerMonad m, MonadPlus m) => String -> m a -> m a. The first parameter is the filter to match on, and the second is something that is an instance of both `ServerMonad` and `MonadPlus`. 
-
-**Important Note:** a path that is provided to `dir` **cannot** include slashes (`/`).
 
 ***
 ## Serving Directory Content (Static Files)
