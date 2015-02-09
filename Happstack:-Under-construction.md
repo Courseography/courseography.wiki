@@ -40,7 +40,7 @@ The main method in our server.hs works just as it does in any other Haskell prog
            (simpleHTTP nullConf $ ok "Hello World!")
 ```
 #### `>>` (bind)
-This may or may not be new syntax. Don't be scared! The `>>` operator stands for 'bind'. It means that it's binding two monadic values together. It also has a sequential control flow, so the print statement will always happen before the server is started.
+This may or may not be new syntax. Don't be scared! The `>>` operator stands for 'bind'. It means that it's combining two monadic values together. It also has a sequential control flow, so the print statement will always happen before the server is started.
 EDIT-NOTE: Not sure how to introduce bind correctly...
 ##### Aside: Logging messages
 The type declaration of `print` is `Show a => a -> IO ()`, which means that the action is of the IO type. The type declaration of `simpleHTTP` is `ToMessage a => Conf -> ServerPartT IO a -> IO ()`, which means that the action is of the IO type. So, both of these actions can be performed inside of our main method.
@@ -71,7 +71,7 @@ Let's look at `ServerPartT`. `ServerPartT` is just a monad that lets us basicall
 ***
 ## Route Filtering
 
-Now we know how to set up the server to respond to any request to `localhost:8000` with a response. Websites often have more than one page, which users can often request by typing in different URLs. In this next section, we direct our attention to something called 'Route Filtering'. In 'Route Filtering', the server provides different responses to different URLs, or 'routes'.
+Now we know how to set up the server to respond to any request to `localhost:8000` with a response. Websites often have more than one page, which users can often request by typing in different URLs. In this next section, we direct our attention to something called 'Route Filtering'. In 'Route Filtering', the server provides different ways of responding to different requests.
 
 Let's jump right into an example:
 
