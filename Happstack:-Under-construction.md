@@ -44,14 +44,18 @@ The type declaration of `print` is `Show a => a -> IO ()`, which means that the 
 ##### `simpleHTTP`
 As mentioned above, `simpleHTTP` has the type declaration `ToMessage a => Conf -> ServerPartT IO a -> IO ()`. The `Conf` part is not important to us now, for now we can just think of it as the reason when we visit the URL `localhost:8000` we interact with the server.
 
-The interesting part of `simpleHTTP` is the type of the input, which is of the type `ServerPartT IO a`, where `a` is of the typeclass `ToMessage`. This means that `a` can be an `Integer`, `String`, `Response`, or many more things that you can find [here](http://www.happstack.com/docs/happstack-server-7.0.2/doc/html/happstack-server/Happstack-Server-Response.html). The `String` "Hello World!" works here, as it is of type `String`, which is of the typeclass `ToMessage`. But what about the `ServerPartT IO`- where does that come from...? 
+The interesting part of `simpleHTTP` is the type of the input, which is of the type `ServerPartT IO a`, where `a` is of the typeclass `ToMessage`. The `ToMessage` typeclass allows Happstack to turn different types into HTTP responses that the server can serve to the client. This means that `a` can be an `Integer`, `String`, `Response`, or many more things that you can find [here](http://www.happstack.com/docs/happstack-server-7.0.2/doc/html/happstack-server/Happstack-Server-Response.html). The `String` "Hello World!" works here, as it is of type `String`, which is of the typeclass `ToMessage`. But what about the `ServerPartT IO`- where does that come from...? 
 #### Aside: `ServerPartT IO` (or its alias, `ServerPart`)
 `ServerPartT IO` is the central type in Happstack. Here is a visual aid to help you remember the importance of `ServerPartT IO`: ![Squidward as king](http://img2.wikia.nocookie.net/__cb20100611141822/spongebob/images/2/2b/King_Squidward.jpg)
 
 The ever important `ServerPartT IO` allows us to do several things on top of the IO type. It is *required* by the above call to `simpleHTTP`. We will later see it's various uses.
 
+EDIT-NOTE: Show the use of this type more here.
+
 ##### `ok`
-The type declaration of `ok` is FilterMonad Response m => a -> m a. One important piece of knowledge to have in our arsenal is that ServerPartT implements FilterMonad. In our example...
+The type declaration of `ok` is FilterMonad Response m => a -> m a. One important piece of knowledge to have in our arsenal is that `ServerPartT` implements `FilterMonad Response`. In our example, we pass a `String` into `ok`, and receive a `FilterMonad Response m String` out of it.
+
+EDIT-NOTE: Need to better understand instances in Haskell to better explain above paragraph.
 
 `ok` is used to set the response code of the response. A response code that you've likely seen before is 404, which means that the server could not find anything that matched the Request-URI. The response code of `ok` is not 404, but rather 200. You have seen responses with this code many times. It means that the server succeeded in responding to your request. [Here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) is a good list of response code definitions.
 
