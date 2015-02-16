@@ -138,10 +138,10 @@ import Happstack.Server
 import Control.Monad (msum)
 
 main :: IO ()
-main = simpleHTTP nullConf $ serveDirectory EnableBrowsing [] "/home/cynic/4/courseography"
+main = simpleHTTP nullConf $ serveDirectory EnableBrowsing [] "/home/cygnet/courseography"
 ```
 
-Note that you must change `staticDirectory` to some directory on your personal computer.
+Note that you must change `/home/cygnet/courseography` to the directory that contains your server file.
 
 Now, visit `localhost:8000`. You should be able to see all of your directory contents!
 
