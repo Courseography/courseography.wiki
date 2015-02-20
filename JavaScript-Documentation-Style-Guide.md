@@ -2,7 +2,7 @@
 Table of Contents:
 * [General Guidelines](#general-guidelines)
 * [JSdoc](#the-jsdoc)
-* [Global Variable Documentation](#global-variables)
+* [Global Variable Documentation](#global-variable-documentation)
 * [Commenting](#commenting)
 
 ## General Guidelines
