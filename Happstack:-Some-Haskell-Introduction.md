@@ -1,4 +1,4 @@
-# Happstack
+# Haskell
 
 Haskell is the system that the web application framework Happstack is based on. As an advanced purely-functional programming language, it could be quite a challenge for those with minimal experience with declarative, statically typed code. Below are some excellent resources to help you get the ball rolling on learning Haskell.
 
@@ -12,4 +12,5 @@ Haskell is the system that the web application framework Happstack is based on. 
 <http://book.realworldhaskell.org/>
 
 Finally, the official tutorial on Haskell by the creators, providing a comprehensive list of resources out there:
+
 <https://wiki.haskell.org/Tutorials>
