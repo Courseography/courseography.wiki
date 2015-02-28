@@ -12,11 +12,11 @@ Courseography should be pretty easy to install, and should run on any platform. 
       I strongly recommend you download Python 3.4 - it comes with pip.
       
 - Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
-    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup. Easiest way to install is using cabal:
+    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup, haxml. Easiest way to install is using cabal:
 
         ```
         $ cabal update # Update the package manager
-        $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup
+        $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup haxml
         ```
    Note: If you get an error when trying to install the ```diagrams``` package because of the dependency ```arithmoi-0.4.1.1``` not installing, and it won't let you ignore this dependency, you can use this command to install it:
  ```cabal install Diagrams --constrain "arithmoi -llvm"```
