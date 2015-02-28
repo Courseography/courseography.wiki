@@ -58,7 +58,7 @@ Run the following command from the `hs` directory:
 
 
 ## Creating the Database
-This generates a database file in the `hs/database` directory from the files in `courseography/res/courses/`.
+This generates a database file in the `hs/Database` directory from the files in `courseography/res/courses/`.
 
 Run the following command from the `hs` directory:
 
