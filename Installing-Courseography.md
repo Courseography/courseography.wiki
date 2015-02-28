@@ -39,15 +39,6 @@ After you have finished working through the latter, you should have:
     ```
 - Sent me an email with your Github account
 
-# Installation
-In the Courseography repository, we're currently doing all of our work in the `happstack` branch. You first need to switch over to that branch:
-
-```
-$ git checkout happstack
-```
-
-Now you'll have to run some scripts to generate some files.
-
 ## Web Parsing
 
 The main script to run is in `utilities/web_parsing`. To do run this part, you'll need master.xlsx (contact me).
@@ -58,20 +49,20 @@ $ cd utilities/web_parsing
 $ python3 main.py <path to master.xlsx> # This populates res/courses
 $ python3 main.py --dcstime "" # This creates res/timetable.html
 ```
+## Parsing the SVG for the Graph
+This will parse the SVG to create the prerequisite graph.
+
+Run the following command from the `hs` directory:
+```
+runhaskell SvgParsing/parser.hs
+```
 
 ## Creating the Database
 This generates a database file in the `hs/database` directory from the files in `courseography/res/courses/`.
 
-Run the following command from the `database` directory:
+Run the following command from the `hs` directory:
 ```
-$ runhaskell database.hs
-```
-
-## Generating the Graph
-This generates a Haskell file that will generate the SVG for the prerequisite graph. Run the following command from the `courseography` directory.
-
-```
-$ python3 setup.py
+$ runhaskell Database\database.hs
 ```
 
 # Running the server!
@@ -80,7 +71,7 @@ Our final command is to start up the server. When the server is run, the CSS fil
 
 ```
 $ cd hs
-$ runhaskell -idatabase server.hs
+$ runhaskell server.hs
 ```
 
 Now open up your browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
