@@ -37,7 +37,7 @@ After you have finished working through the latter, you should have:
     upstream  https://github.com/Courseography/courseography.git (fetch)
     upstream  https://github.com/Courseography/courseography.git (push)
     ```
-- Sent me an email with your Github account
+- Send me an email with your Github account
 
 ## Web Parsing
 
