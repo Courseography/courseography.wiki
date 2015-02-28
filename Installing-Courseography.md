@@ -18,8 +18,8 @@ Courseography should be pretty easy to install, and should run on any platform. 
         $ cabal update # Update the package manager
         $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup haxml
         ```
-   Note: If you get an error when trying to install the ```diagrams``` package because of the dependency ```arithmoi-0.4.1.1``` not installing, and it won't let you ignore this dependency, you can use this command to install it:
- ```cabal install Diagrams --constrain "arithmoi -llvm"```
+   Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:
+ `cabal install Diagrams --constrain "arithmoi -llvm"`
 
 # Getting set up with Git/Github
 Depending on your background, work through the "Set Up Git" and "Fork A Repo" here: https://help.github.com/categories/bootcamp/
@@ -53,17 +53,17 @@ $ python3 main.py --dcstime "" # This creates res/timetable.html
 This will parse the SVG to create the prerequisite graph.
 
 Run the following command from the `hs` directory:
-```
-$ runhaskell SvgParsing/parser.hs
-```
+
+`$ runhaskell SvgParsing/parser.hs`
+
 
 ## Creating the Database
 This generates a database file in the `hs/database` directory from the files in `courseography/res/courses/`.
 
 Run the following command from the `hs` directory:
-```
-$ runhaskell Database/database.hs
-```
+
+`$ runhaskell Database/database.hs`
+
 
 # Running the server!
 
