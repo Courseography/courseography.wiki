@@ -62,7 +62,7 @@ This generates a database file in the `hs/database` directory from the files in 
 
 Run the following command from the `hs` directory:
 ```
-$ runhaskell Database\database.hs
+$ runhaskell Database/database.hs
 ```
 
 # Running the server!
