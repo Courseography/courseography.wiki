@@ -54,7 +54,7 @@ This will parse the SVG to create the prerequisite graph.
 
 Run the following command from the `hs` directory:
 ```
-runhaskell SvgParsing/parser.hs
+$ runhaskell SvgParsing/parser.hs
 ```
 
 ## Creating the Database
