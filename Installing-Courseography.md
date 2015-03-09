@@ -1,15 +1,6 @@
 Courseography should be pretty easy to install, and should run on any platform. Let me know if you have any problems!
 
 # Software Dependencies
-
-- Python 3 (3.4.2 preferred)
-    - Additional modules: Beautiful Soup and xlrd. Easiest way to install is using pip:
-
-        ```
-        $ pip install beautifulsoup4
-        $ pip install xlrd
-        ```
-      I strongly recommend you download Python 3.4 - it comes with pip.
       
 - Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
     - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup, haxml. Easiest way to install is using cabal:
@@ -38,17 +29,6 @@ After you have finished working through the latter, you should have:
     upstream  https://github.com/Courseography/courseography.git (push)
     ```
 - Send me an email with your Github account
-
-## Web Parsing
-
-The main script to run is in `utilities/web_parsing`. To do run this part, you'll need master.xlsx (contact me).
-This is the part that requires the Python modules listed above.
-
-```
-$ cd utilities/web_parsing
-$ python3 main.py <path to master.xlsx> # This populates res/courses
-$ python3 main.py --dcstime "" # This creates res/timetable.html
-```
 ## Parsing the SVG for the Graph
 This will parse the SVG to create the prerequisite graph.
 
@@ -58,7 +38,7 @@ Run the following command from the `hs` directory:
 
 
 ## Creating the Database
-This generates a database file in the `hs/Database` directory from the files in `courseography/res/courses/`.
+This generates a database file in the `hs/Database` directory from the Internet.
 
 Run the following command from the `hs` directory:
 
