@@ -29,6 +29,7 @@ After you have finished working through the latter, you should have:
     upstream  https://github.com/Courseography/courseography.git (push)
     ```
 - Send me an email with your Github account
+
 ## Parsing the SVG for the Graph
 This will parse the SVG to create the prerequisite graph.
 
