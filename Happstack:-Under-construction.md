@@ -39,9 +39,8 @@ The main method in our server.hs works just as it does in any other Haskell prog
     main = print "Server is starting." >>
            (simpleHTTP nullConf $ ok "Hello World!")
 ```
-#### `>>` (bind)
-This may or may not be new syntax. Don't be scared! The `>>` operator stands for 'bind'. It means that it's combining two monadic values together. It also has a sequential control flow, so the print statement will always happen before the server is started.
-EDIT-NOTE: Not sure how to introduce bind correctly...
+#### `>>` (then)
+This may or may not be new syntax for you. Don't be scared! The `>>` operator stands for 'then'. It means that it's combining two monadic values together. It also has a sequential control flow, so the print statement will always happen before the server is started.
 ##### Aside: Logging messages
 The type declaration of `print` is `Show a => a -> IO ()`, which means that the action is of the IO type. The type declaration of `simpleHTTP` is `ToMessage a => Conf -> ServerPartT IO a -> IO ()`, which means that the action is of the IO type. So, both of these actions can be performed inside of our main method.
 ##### `simpleHTTP`
