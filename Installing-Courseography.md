@@ -7,7 +7,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
 
         ```
         $ cabal update # Update the package manager
-        $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup haxml
+        $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup haxml fb http-conduit
         ```
    Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:
  `cabal install Diagrams --constrain "arithmoi -llvm"`
