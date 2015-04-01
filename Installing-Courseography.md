@@ -3,7 +3,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
 # Software Dependencies
       
 - Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
-    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup, haxml. Easiest way to install is using cabal:
+    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup, haxml, fb, http-conduit. Easiest way to install is using cabal:
 
         ```
         $ cabal update # Update the package manager
