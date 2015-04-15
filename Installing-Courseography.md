@@ -2,15 +2,7 @@ Courseography should be pretty easy to install, and should run on any platform. 
 
 # Software Dependencies
       
-- Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
-    - Additional modules: happstack, blaze-html, blaze-svg, clay, persistent, persistent-sqlite, persistent-template, pandoc, diagrams, missingh, tagsoup, haxml, fb, http-conduit. Easiest way to install is using cabal:
-
-        ```
-        $ cabal update # Update the package manager
-        $ cabal install happstack blaze-html blaze-svg clay persistent persistent-sqlite persistent-template pandoc diagrams missingh tagsoup haxml fb http-conduit
-        ```
-   Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:
- `cabal install Diagrams --constrain "arithmoi -llvm"`
+Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
 
 # Getting set up with Git/Github
 Depending on your background, work through the "Set Up Git" and "Fork A Repo" here: https://help.github.com/categories/bootcamp/
@@ -28,7 +20,31 @@ After you have finished working through the latter, you should have:
     upstream  https://github.com/Courseography/courseography.git (fetch)
     upstream  https://github.com/Courseography/courseography.git (push)
     ```
-- Send me an email with your Github account
+- Send David an email with your Github account
+
+## Building Courseography
+
+You'll need to build courseography before running it. First, `cd` to the `hs` directory, and then run the following commands:
+
+```
+> cabal update
+> cabal install --only-dependencies
+```
+
+This will update cabal, Haskell's "package manager" (-ish), and then download the necessary Haskell packages. This will take a while.
+
+Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:
+ `cabal install Diagrams --constrain "arithmoi -llvm"`
+
+After this is done, you can create a courseography executable:
+
+```
+> cabal configure
+> cabal build
+> cp dist/build/courseography/courseography.exe .
+```
+
+But don't run it yet - there's a bit more setup to do.
 
 ## Parsing the SVG for the Graph
 This will parse the SVG to create the prerequisite graph.
@@ -50,9 +66,11 @@ Run the following command from the `hs` directory:
 
 Our final command is to start up the server. When the server is run, the CSS files are automatically regenerated.
 
+You can do this in two ways: by running `courseography.exe` directly, or simply:
+
 ```
 $ cd hs
 $ runhaskell server.hs
 ```
 
-Now open up your browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
+Now open up your web browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
