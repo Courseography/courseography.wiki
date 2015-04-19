@@ -4,6 +4,7 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
 
   * [[Installing Courseography]]
   * [[Development Workflow]]
+  * [[File Structure Overview]]
 
 #### Happstack
 
