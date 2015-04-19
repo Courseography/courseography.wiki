@@ -1,74 +1,81 @@
 Courseography should be pretty easy to install, and should run on any platform. Let me know if you have any problems!
 
-# Software Dependencies
-      
-Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see https://www.haskell.org/platform/linux.html
+### Software Dependencies
 
-# Getting set up with Git/Github
+Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
+
+### Getting set up with Git/Github
 Depending on your background, work through the "Set Up Git" and "Fork A Repo" here: https://help.github.com/categories/bootcamp/
 
 After you have finished working through the latter, you should have:
 
 - A fork of the courseography repository associated in your Github account
 - A copy of the repository on your local machine (e.g., in `~/courseography`)
-- Your local repository should have two *remotes* (references to remote repositories, on Github). Check this by doing the following (this is the last step in the "Fork a Repo" article):
+- Your local repository should have two *remotes* (references to remote repositories, on Github). Check this by doing the following (this is the last step in the ["Fork a Repo" article](https://help.github.com/articles/fork-a-repo/)):
 
-    ```
-    $ git remote -v
-    origin    https://github.com/YOUR_USERNAME/courseography.git (fetch)
-    origin    https://github.com/YOUR_USERNAME/courseography.git (push)
-    upstream  https://github.com/Courseography/courseography.git (fetch)
-    upstream  https://github.com/Courseography/courseography.git (push)
-    ```
-- Send David an email with your Github account
-
-## Building Courseography
-
-You'll need to build courseography before running it. First, `cd` to the `hs` directory, and then run the following commands:
-
-```
-> cabal update
-> cabal install --only-dependencies
+```shell
+$ git remote -v
+origin    https://github.com/YOUR_USERNAME/courseography.git (fetch)
+origin    https://github.com/YOUR_USERNAME/courseography.git (push)
+upstream  https://github.com/Courseography/courseography.git (fetch)
+upstream  https://github.com/Courseography/courseography.git (push)
 ```
 
-This will update cabal, Haskell's "package manager" (-ish), and then download the necessary Haskell packages. This will take a while.
+- [Send David an email](mailto:courseography@cs.toronto.edu) with your Github account
 
-Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:
- `cabal install Diagrams --constrain "arithmoi -llvm"`
+### Building Courseography
+
+You'll need to build courseography before running it:
+
+```shell
+$ cd hs
+$ cabal update
+$ cabal install --only-dependencies
+```
+
+This will update [cabal](https://www.haskell.org/cabal/), Haskell's "package manager" (-ish), and then download the necessary Haskell packages. This will take a while.
+
+_Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:_
+
+```shell
+$ cabal install Diagrams --constrain "arithmoi -llvm"
+```
 
 After this is done, you can create a courseography executable:
 
-```
-> cabal configure
-> cabal build
-> cp dist/build/courseography/courseography.exe .
+```shell
+$ cabal configure
+$ cabal build  # creates dist/build/courseography/courseography(.exe)
 ```
 
 But don't run it yet - there's a bit more setup to do.
 
-## Parsing the SVG for the Graph
+### Parsing the SVG for the Graph
 This will parse the SVG to create the prerequisite graph.
 
 Run the following command from the `hs` directory:
 
-`$ runhaskell SvgParsing/parser.hs`
+```shell
+$ runhaskell SvgParsing/parser.hs
+```
 
 
-## Creating the Database
-This generates a database file in the `hs/Database` directory from the Internet.
+### Creating the Database
+This generates a database file (e.g. `database2015.sqlite3`) in the `hs/Database` directory from the Internet.
 
 Run the following command from the `hs` directory:
 
-`$ runhaskell Database/database.hs`
+```shell
+$ runhaskell Database/database.hs
+```
 
-
-# Running the server!
+### Running the server!
 
 Our final command is to start up the server. When the server is run, the CSS files are automatically regenerated.
 
-You can do this in two ways: by running `courseography.exe` directly, or simply:
+You can do this in two ways: by running `courseography(.exe)` directly, or simply:
 
-```
+```shell
 $ cd hs
 $ runhaskell server.hs
 ```
