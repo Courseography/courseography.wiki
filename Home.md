@@ -21,7 +21,6 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
     * [[JavaScript Code Etiquette]]
     * [[JavaScript Documentation Style Guide]]
     * [[Haskell Style Guide]]
-    * [[Python Style Guide]]
 
 #### Miscellaneous
 
