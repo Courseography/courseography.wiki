@@ -1,5 +1,13 @@
 Courseography should be pretty easy to install, and should run on any platform. Let me know if you have any problems!
 
+## Quick Start
+
+If you are using Linux or OS X, simply run the bootstrap script to guide you through setup:
+
+```shell
+./script/bootstrap
+```
+
 ### Software Dependencies
 
 Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
