@@ -8,6 +8,10 @@ If you are using Linux or OS X, simply run the bootstrap script to guide you thr
 ./script/bootstrap
 ```
 
+## Manual Setup
+
+If you are running Windows or wish to configure your environment manually, see below:
+
 ### Software Dependencies
 
 Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
