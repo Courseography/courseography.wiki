@@ -6,10 +6,10 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
   * [[Development Workflow]]
   * [[File Structure Overview]]
 
-#### React + Flux
+#### React & Flux
 
-  * [[Overview|React + Flux: Overview]]
-  * [[Tools|React + Flux: Tools]]
+  * [[Overview|React & Flux: Overview]]
+  * [[Tools|React & Flux: Tools]]
 
 #### Happstack
 
