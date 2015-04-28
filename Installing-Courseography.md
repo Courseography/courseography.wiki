@@ -1,22 +1,6 @@
 Courseography should be pretty easy to install, and should run on any platform. Let me know if you have any problems!
 
-## Quick Start
-
-If you are using Linux or OS X, simply run the bootstrap script to guide you through setup:
-
-```shell
-./script/bootstrap
-```
-
-## Manual Setup
-
-If you are running Windows or wish to configure your environment manually, see below:
-
-### Software Dependencies
-
-Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
-
-### Getting set up with Git/Github
+## Getting set up with Git/Github
 Depending on your background, work through the "Set Up Git" and "Fork A Repo" here: https://help.github.com/categories/bootcamp/
 
 After you have finished working through the latter, you should have:
@@ -34,6 +18,24 @@ upstream  https://github.com/Courseography/courseography.git (push)
 ```
 
 - [Send David an email](mailto:courseography@cs.toronto.edu) with your Github account
+
+## Quick Start
+
+_**Work-in-progress**_
+
+If you are using Linux or OS X, simply run the bootstrap script to guide you through setup:
+
+```shell
+./script/bootstrap
+```
+
+## Manual Setup
+
+If you are running Windows or wish to configure your environment manually, see below:
+
+### Software Dependencies
+
+Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
 
 ### Building Courseography
 
