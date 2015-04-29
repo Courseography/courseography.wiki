@@ -21,7 +21,7 @@ upstream  https://github.com/Courseography/courseography.git (push)
 
 ## Quick Start
 
-_**Work-in-progress**_
+_**Work-in-progress on the [react-graph](https://github.com/Courseography/courseography/tree/react-graph) branch**_
 
 If you are using Linux or OS X, simply run the bootstrap script to guide you through setup:
 
