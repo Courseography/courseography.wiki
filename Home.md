@@ -3,8 +3,8 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
 #### Getting started
 
   * [[Installing Courseography]]
+  * [[Application Architecture]]
   * [[Development Workflow]]
-  * [[File Structure Overview]]
 
 #### React & Flux
 
