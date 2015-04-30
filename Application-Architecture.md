@@ -1,3 +1,25 @@
+Courseography is comprised of a _web service_ ([[Happstack]]) and _web browser frontend_ (_**work-in-progress on the [react-graph](https://github.com/Courseography/courseography/tree/react-graph) branch**_: [[React & Flux|React & Flux: Overview]]), whose responsibilities are outlined below:
+
+## Happstack web service
+
+The Happstack web service is responsible for three main tasks:
+
+#### Serving HTTP requests
+
+#### Parsing & storing U of T course data
+
+#### Generating graph SVGs from the U of T course data
+
+## Browser frontend
+
+The JavaScript browser frontend is responsible for:
+
+#### Fetching & rendering graph SVGs to the DOM
+
+#### Fetching & storing course data from the web service
+
+#### Handling user interactions
+
 + HS
   + Database
     + JsonParser
