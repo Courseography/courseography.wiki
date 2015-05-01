@@ -30,7 +30,7 @@ Running `runhaskell Database/database.hs` will create a SQLite database `Databas
 
 #### Generating graph SVGs from the U of T course data
 
-Running `runhaskell SvgParsing/parser.hs` will parse the manually-created (Inkscape) SVGs _csc2015.svg_ and _sta2015.svg_ and 
+Running `runhaskell SvgParsing/parser.hs` will parse the manually-created (Inkscape) SVGs _csc2015.svg_ and _sta2015.svg_ and storing SVG _paths_, _shapes_, and _text_ in the database.
 
 ## Browser frontend
 
