@@ -2,7 +2,7 @@ Courseography is comprised of a _web service_ ([[Happstack]]) and _web browser f
 
 ## Happstack web service
 
-The Happstack web service is responsible for three main tasks:
+The Happstack web service is responsible for four main tasks:
 
 #### Serving HTTP requests
 
@@ -19,6 +19,10 @@ Most routes (e.g. `"/graph"`, `"/grid"`) respond with an HTML document generated
 ###### Static files
 
 Requests for `"/static/*"` are routed to the corresponding file in `/public/*`. e.g. a request for `"/static/res/ico/about.png"` will respond with the file `/public/res/ico/about.png`.
+
+#### Generating CSS
+
+Upon launching the server, CSS files are generated for each stylesheet in `styleFiles` in `CssGen.hs` and written to `/public/style/`. The server must be restarted for new CSS to be generated.
 
 #### Parsing & storing U of T course data
 
