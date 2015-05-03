@@ -32,3 +32,4 @@ _**Work-in-progress on the [react-graph](https://github.com/Courseography/course
 #### Miscellaneous
 
   * [[Courseography Projects]]
+  * [[Creating New Graphs]]
