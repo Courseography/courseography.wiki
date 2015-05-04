@@ -70,7 +70,7 @@ This will parse the SVG to create the prerequisite graph.
 Run the following command from the `hs` directory:
 
 ```shell
-$ runhaskell SvgParsing/parser.hs
+$ runhaskell Svg/Parser.hs
 ```
 
 
