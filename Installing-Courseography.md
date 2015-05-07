@@ -65,22 +65,18 @@ $ cabal build  # creates dist/build/courseography/courseography(.exe)
 But don't run it yet - there's a bit more setup to do.
 
 ### Parsing the SVG for the Graph
-This will parse the SVG to create the prerequisite graph.
-
-Run the following command from the `hs` directory:
+Run the following command from the `hs` directory. This will parse the SVG to create the prerequisite graph. This also generates a database file (e.g. `database2015.sqlite3`) in the `hs/Database` directory from the Internet.
 
 ```shell
-$ runhaskell Svg/Parser.hs
+$ cabal run graphs
 ```
 
 
-### Creating the Database
-This generates a database file (e.g. `database2015.sqlite3`) in the `hs/Database` directory from the Internet.
-
-Run the following command from the `hs` directory:
+### Parsing Course Information
+Run the following command from the `hs` directory. This will parse the course calendar and timetable and insert the information into the database.
 
 ```shell
-$ runhaskell Database/database.hs
+$ cabal run database
 ```
 
 ### Running the server!
