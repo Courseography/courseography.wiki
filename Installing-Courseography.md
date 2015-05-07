@@ -87,11 +87,10 @@ $ runhaskell Database/database.hs
 
 Our final command is to start up the server. When the server is run, the CSS files are automatically regenerated.
 
-You can do this in two ways: by running `courseography(.exe)` directly, or simply:
+The easiest way to do this is running another Cabal command:
 
-```shell
-$ cd hs
-$ runhaskell server.hs
+```
+$ cabal run
 ```
 
 Now open up your web browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
