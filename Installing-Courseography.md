@@ -19,19 +19,7 @@ upstream  https://github.com/Courseography/courseography.git (push)
 
 - [Send David an email](mailto:courseography@cs.toronto.edu) with your Github account
 
-## Quick Start
-
-_**Work-in-progress on the [react-graph](https://github.com/Courseography/courseography/tree/react-graph) branch**_
-
-If you are using Linux or OS X, simply run the bootstrap script to guide you through setup:
-
-```shell
-./script/bootstrap
-```
-
 ## Manual Setup
-
-If you are running Windows or wish to configure your environment manually, see below:
 
 ### Software Dependencies
 
@@ -53,6 +41,12 @@ _Note: If you get an error when trying to install the ```diagrams``` package bec
 
 ```shell
 $ cabal install Diagrams --constrain "arithmoi -llvm"
+```
+
+Next, rename the **configuration file**:
+
+```shell
+$ cp Development_Config.hs Config.hs
 ```
 
 After this is done, you can create a courseography executable:
