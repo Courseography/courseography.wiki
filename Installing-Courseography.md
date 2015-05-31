@@ -73,9 +73,16 @@ Run the following command from the `hs` directory. This will parse the course ca
 $ cabal run database
 ```
 
+### Generating the CSS
+Run the following command from the hs directory. This will generate a file called app.css in public/res/style that contains all the CSS for Courseography. 
+
+```shell
+$ cabal run css
+```
+
 ### Running the server!
 
-Our final command is to start up the server. When the server is run, the CSS files are automatically regenerated.
+Our final command is to start up the server. 
 
 The easiest way to do this is running another Cabal command:
 
