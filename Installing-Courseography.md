@@ -46,7 +46,7 @@ $ cabal install Diagrams --constrain "arithmoi -llvm"
 Next, rename the **configuration file**:
 
 ```shell
-$ cp Development_Config.hs Config.hs
+$ cp DevelopmentConfig.hs Config.hs
 ```
 
 After this is done, you can create a courseography executable:
