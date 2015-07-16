@@ -23,7 +23,9 @@ upstream  https://github.com/Courseography/courseography.git (push)
 
 ### Software Dependencies
 
-Only one! Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
+Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
+
+ImageMagick, which you can install from a [binary](http://www.imagemagick.org/script/binary-releases.php) or a software repository, where you should be able to find it under the name `imagemagick`.
 
 ### Building Courseography
 
