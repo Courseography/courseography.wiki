@@ -38,8 +38,9 @@ Now proceed to the next section!
 We are now going to import the file:
 
 1. Go to **File** -> **Inkscape Preferences**. Under **SVG output**, make sure the "Allow relative coordinates" checkbox is *not* checked.
-2. Go to **File** -> **Import** and import the `svg` file you created in yEd.
-3. You should then see the graph appear in Inkscape. Save this into a file `dddYYYY.svg`.
+2. Go to **File** -> **Import** and import the `svg` file you created in yEd. You should then see the graph appear in Inkscape.
+3. Your imported graph is likely not the same size as the default canvas. Make sure nothing is selected, and then go to **File** -> **Document Properties**. Press the "Resize page to drawing or selection" button.
+4. Save this into a file `dddYYYY.svg`.
 
 At this point, there are three possibilities for what you still need to do:
 
