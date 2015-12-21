@@ -23,73 +23,52 @@ upstream  https://github.com/Courseography/courseography.git (push)
 
 ### Software Dependencies
 
-Haskell (2014.2.0.0 preferred) -- for installation details, see <https://www.haskell.org/platform/index.html>
+Stack, which you can install [here](http://docs.haskellstack.org/en/stable/README.html). We use this to manage the installation of the Courseography project.
 
 ImageMagick, which you can install from a [binary](http://www.imagemagick.org/script/binary-releases.php) or a software repository, where you should be able to find it under the name `imagemagick`.
 
 ### Building Courseography
 
-You'll need to build courseography before running it:
+You'll need to build courseography before running it. Open a terminal and go to the courseography folder you cloned from GitHub.
 
 ```shell
-$ cd hs
-$ cabal update
-$ cabal install --only-dependencies
+$ cp hs/DevelopmentConfig.hs hs/Config.hs
+$ mkdir db
+$ stack setup 7.10.3
+$ stack build
 ```
 
-This will update [cabal](https://www.haskell.org/cabal/), Haskell's "package manager" (-ish), and then download the necessary Haskell packages. This will take a while.
+The first `stack` command installs GHC 7.10.3, the latest version of the Haskell compiler. The second compiles the entire project, as well as all of its dependencies. Both of these will take a long time the very first time you do it.
 
-_Note: If you get an error when trying to install the ```diagrams``` package because of the dependency `arithmoi-0.4.1.1` not installing, and it won't let you ignore this dependency, you can use this command to install it:_
-
-```shell
-$ cabal install Diagrams --constrain "arithmoi -llvm"
-```
-
-Next, rename the **configuration file**:
-
-```shell
-$ cp DevelopmentConfig.hs Config.hs
-```
-
-After this is done, you can create a courseography executable:
-
-```shell
-$ cabal configure
-$ cabal build  # creates dist/build/courseography/courseography(.exe)
-```
-
-But don't run it yet - there's a bit more setup to do.
+After this is done, courseography will be compiled and can be run. There are a just a few remaining initial setup steps.
 
 ### Parsing the SVG for the Graph
-Run the following command from the `hs` directory. This will parse the SVG to create the prerequisite graph. This also generates a database file (e.g. `database2015.sqlite3`) in the `hs/Database` directory from the Internet.
+The following command parses the SVG to create the prerequisite graph. This also generates a database file (e.g. `database2015.sqlite3`) in the `db/` directory containing information about the prerequisite graphs.
 
 ```shell
-$ cabal run graphs
+$ stack exec courseography graphs
 ```
 
-
 ### Parsing Course Information
-Run the following command from the `hs` directory. This will parse the course calendar and timetable and insert the information into the database.
+The following command parses the Faculty of Arts & Science calendar and timetable and inserts the information into the database.
 
 ```shell
-$ cabal run database
+$ stack exec courseography database
 ```
 
 ### Generating the CSS
 Run the following command from the hs directory. This will generate a file called `app.css` in `public/style` that contains all the CSS for Courseography. 
 
 ```shell
-$ cabal run css
+$ stack exec courseography css
 ```
 
 ### Running the server!
 
 Our final command is to start up the server. 
 
-The easiest way to do this is running another Cabal command:
-
 ```
-$ cabal run
+$ stack exec courseography
 ```
 
 Now open up your web browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
