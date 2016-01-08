@@ -57,7 +57,7 @@ $ stack exec courseography database
 ```
 
 ### Generating the CSS
-Run the following command from the hs directory. This will generate a file called `app.css` in `public/style` that contains all the CSS for Courseography. 
+Run the following command (again, in your main courseography folder). This will generate a file called `app.css` in `public/style` that contains all the CSS for Courseography. 
 
 ```shell
 $ stack exec courseography css
