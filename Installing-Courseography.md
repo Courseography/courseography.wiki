@@ -32,7 +32,7 @@ ImageMagick, which you can install from a [binary](http://www.imagemagick.org/sc
 You'll need to build courseography before running it. Open a terminal and go to the courseography folder you cloned from GitHub.
 
 ```shell
-$ cp hs/DevelopmentConfig.hs hs/Config.hs
+$ cp app/DevelopmentConfig.hs app/Config.hs
 $ mkdir db
 $ stack setup 7.10.3
 $ stack build
