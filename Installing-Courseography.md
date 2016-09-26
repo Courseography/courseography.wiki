@@ -17,7 +17,7 @@ upstream  https://github.com/Courseography/courseography.git (fetch)
 upstream  https://github.com/Courseography/courseography.git (push)
 ```
 
-- [Send David an email](mailto:courseography@cs.toronto.edu) with your Github account
+- Send David a message on the [Courseography Slack](https://courseography.slack.com) with your Github account
 
 ## Manual Setup
 
