@@ -1,7 +1,8 @@
 Welcome to the Courseography wiki! Here you'll find information on the structure and architecture of Courseography, as well as more-detailed descriptions of modules and how to develop and deploy Courseography.
 
-#### Getting started
+#### Getting Started
 
+  * [[Getting Involved]]
   * [[Installing Courseography]]
   * [[Application Overview]]
   * [[Development Workflow]]
