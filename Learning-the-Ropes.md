@@ -1,0 +1,1 @@
+If you're a new or returning student, this page will outline the recommended steps to take in order to get familiar with Courseography. Depending on your background, the transition from a class such as CSC148 to a project like Courseography can be intimidating, this page attempts to help remove some of that intimidation.
