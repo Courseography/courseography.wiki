@@ -4,4 +4,4 @@ If you're a new or returning student, this page will outline the recommended ste
 
 Sometimes when programming is it necessary to [information hide](http://www.webopedia.com/TERM/I/information_hiding.html), for now if you don't understand the way that everything works, simply assuming it is magic can be sufficient. If by the end of reading through the various resources available there is still a lack of understanding, feedback on the resources presented followed by further learning is encouraged!
 
-To get started, visit the [[Application Overview]] page to understand how Courseography is pieced together.
+To get started, visit the [[Application Overview]] page to understand how Courseography is pieced together, there may be certain terms and concepts that are not explained if there is a hyperlink on these terms, then chances are an explanation awaits behind it!
