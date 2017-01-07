@@ -34,11 +34,11 @@ You'll need to build courseography before running it. Open a terminal and go to 
 ```shell
 $ cp app/DevelopmentConfig.hs app/Config.hs
 $ mkdir db
-$ stack setup 7.10.3
+$ stack setup
 $ stack build
 ```
 
-The first `stack` command installs GHC 7.10.3, the latest version of the Haskell compiler. The second compiles the entire project, as well as all of its dependencies. Both of these will take a long time the very first time you do it.
+The first `stack` command installs GHC, the Haskell compiler. The second compiles the entire project, as well as all of its dependencies. Both of these will take a long time the very first time you do it.
 
 After this is done, courseography will be compiled and can be run. There are a just a few remaining initial setup steps.
 
