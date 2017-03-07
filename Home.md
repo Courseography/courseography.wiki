@@ -7,6 +7,7 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
   * [[Application Overview]]
   * [[Development Workflow]]
   * [[Learning the Ropes]]
+  * [[Tutorials]]
 
 #### React & Flux
 
