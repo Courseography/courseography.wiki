@@ -17,15 +17,20 @@ upstream  https://github.com/Courseography/courseography.git (fetch)
 upstream  https://github.com/Courseography/courseography.git (push)
 ```
 
-- Send David a message on the [Courseography Slack](https://courseography.slack.com) with your Github account
+- Send David a message on the [DCS Projects Slack](https://uoft-cs-projects.slack.com) with your Github account.
 
 ## Manual Setup
 
 ### Software Dependencies
 
-Stack, which you can install [here](http://docs.haskellstack.org/en/stable/README.html). We use this to manage the installation of the Courseography project.
+Stack, which you can install [here](http://docs.haskellstack.org/en/stable/README.html). We use this to manage the installation of the Courseography project's Haskell code.
+
+On Windows, install [Chocolatey](https://chocolatey.org/install); on Mac, install [Homebrew](https://brew.sh/).
+Then, open a terminal (in Windows, run as Administrator) and run `scripts/setup_<your os>`.
+*Note*: this is a script intended for beginners; you may wish to read through the script and run modified commands to suit your own needs.
 
 ImageMagick, which you can install from a [binary](http://www.imagemagick.org/script/binary-releases.php) or a software repository, where you should be able to find it under the name `imagemagick`. Note that librsvg is required by ImageMagick for converting SVG to PNG. On OS X, if using Homebrew, you might need to install librsvg firstly by `brew install librsvg`. Then you can install ImageMagick with librsvg using the formula `brew install imagemagick --with-librsvg`.
+
 
 ### Building Courseography
 
