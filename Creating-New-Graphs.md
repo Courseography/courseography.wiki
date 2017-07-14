@@ -9,7 +9,7 @@ Our current graph-drawing process uses two pieces of free software.
 
 ## Workflow
 
-First, download the [current Computer Science graphml file](https://raw.githubusercontent.com/Courseography/courseography/master/public/res/graphs/csc2015.graphml) and open it in yEd. This can serve as a reference as you build your own graph.
+First, download the [current Computer Science graphml file](https://raw.githubusercontent.com/Courseography/courseography/master/graphs/csc2016.graphml) and open it in yEd. This can serve as a reference as you build your own graph.
 
 ### yEd
 
