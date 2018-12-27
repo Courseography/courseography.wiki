@@ -1,4 +1,4 @@
-#JavaScript Coding Style Guide#
+# JavaScript Coding Style Guide #
 
 ### `if` blocks/braces ###
 If blocks should be of the form
@@ -10,39 +10,40 @@ if (condition) {
 }
 ````
 
-###`'use strict';`###
+### `'use strict';` ###
 The use strict statement at the top of a function is absolutely necessary. The use-strict statement lies underneath the function declaration, and has a blank line following it. It tells the compiler not to be lenient with the JavaScript code, which can be the first line of defence against syntactically incorrect or buggy code.
 
-###var###
+### var ###
 * No implicit var declarations.
+  * ie: use var (or const or let) when declaring a variable
 * No duplicate variable declarations or shadowing.
 * Declare `var`iables at the top of the function, after the aforementioned use-strict's following blank line.
 
-###Semicolons###
+### Semicolons ###
 * Always use semicolons. The JavaScript engine has the ability to infer semicolons, but omitting them is frowned upon.
 
-###Spacing in equations###
+### Spacing in equations ###
 * Spacing in equations is necessary. `var x=2+2*65/2` < `var x = 2 + 2 * 65 / 2`.
 
-###Parenthesis in equations###
+### Parenthesis in equations ###
 * Keep in mind that parenthesis might help future programmers read your equations. Let's take the above example, but add in some more bits. `var x = 2 + 2 * 65 / 2^3 + 65 / 3` is a bit of an eyeful (maybe not the best case, but it can get the point across). Try simplifying it for the reader like: `var x = 2 + ((2 * 65) / 2^3) + (65 / 3)`.
 
-###Function spacing###
+### Function spacing ###
 * Put a double space in between function declarations.
 
-###Variable naming###
+### Variable naming ###
 * CONSTANTS_ARE_IN_UPPERCASE.
 * The rest are in camelCase.
 
-###jQuery selector caching###
+### jQuery selector caching ###
 * Duplicated selectors can and often should be cached for efficiency.
 `var circleObject = $("#circle");`
 
-###Function naming###
+### Function naming ###
 * camelCase.
 * Imperative voice (Things such as `makeNode()`)
 
-###Line breaking###
+### Line breaking ###
 ```javascript
 var x = 1 + 2 + 3 + 
   4;
@@ -66,7 +67,7 @@ if (i === "i"
 ...
 }
 ```
-###Quotation marks###
+### Quotation marks ## ###
 * `'` is necessary.
 
 
