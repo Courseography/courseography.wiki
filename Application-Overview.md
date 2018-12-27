@@ -1,4 +1,4 @@
-Courseography is comprised of a [web service](https://www.youtube.com/watch?v=u80uPzhFYvc), we use [[Happstack]], and a [web browser frontend](https://www.youtube.com/watch?v=evEdCpgRkSs), for which we use [[React & Flux|React & Flux: Overview]]. The responsibilities of both Happstack and Flux can be found below.
+Courseography is comprised of a [web service](https://www.youtube.com/watch?v=u80uPzhFYvc), we use [[Happstack]], and a [web browser frontend](https://www.youtube.com/watch?v=evEdCpgRkSs), for which we use [React & Flux](https://github.com/Courseography/courseography/wiki/React-&-Flux:-Overview). The responsibilities of both Happstack and Flux can be found below.
 
 ## Happstack web service
 
