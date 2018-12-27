@@ -69,7 +69,7 @@ if (i === "i"
 ...
 }
 ```
-### Quotation marks ## ###
+### Quotation marks ###
 * `'` is necessary.
 
 
