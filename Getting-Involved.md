@@ -12,6 +12,6 @@ If you have already been invited to the project, you should take the following s
 
 2. Review [this](http://www.cs.toronto.edu/~david/git_help.html) page for basics when working with GitHub.
 
-3. Install [Google Chrome](https://www.google.ca/chrome/browser/desktop/index.html), and the [Google Cast extension](https://chrome.google.com/webstore/detail/google-cast/boadgeojelhgndaghljhdicfkmllpafd/related?hl).
+3. Install [Google Chrome](https://www.google.ca/chrome/browser/desktop/index.html).
 
 *Optional:* It may be useful to look at the [Learning the Ropes](https://github.com/Courseography/courseography/wiki/Learning-the-Ropes) page!
