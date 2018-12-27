@@ -1,4 +1,4 @@
-#JavaScript Documentation
+# JavaScript Documentation
 Table of Contents:
 * [General Guidelines](#general-guidelines)
 * [JSdoc](#the-jsdoc)
