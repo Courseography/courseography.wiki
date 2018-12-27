@@ -1,5 +1,7 @@
 # JavaScript Coding Style Guide #
 
+**TODO**: Create an ESLint configuration that will satisfy these conditions
+
 ### `if` blocks/braces ###
 If blocks should be of the form
 ```
