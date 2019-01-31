@@ -1,0 +1,64 @@
+# Front End Testing
+## Running the tests
+`yarn test`
+
+### Break down of tests
+I've used the Testing Trophy idea to segregate my testing into
+* Static code analysis
+* Unit Tests
+* Integration Tests
+* End-to-end testing.
+
+
+#### Static Code Analysis
+More information on formatting and style can be found on the [JavaScript Code Etiquette Page](https://github.com/Courseography/courseography/wiki/JavaScript-Code-Etiquette)
+
+
+#### Unit Tests and Integration Tests
+Here is the structure of the Unit and Integration Tests.
+Tests that end with "*.test.js" will be detected by Jest.
+
+Jest will also create and compare snapshots it generates and place them in a `__snapshots__` folder
+```
+./js/components/graph
+└── __tests__
+    ├── BoolGroup.test.js
+    ├── Bool.test.js
+    ├── Button.test.js
+    ├── EdgeGroup.test.js
+    ├── Edge.test.js
+    ├── Graph.test.js
+    ├── InfoBox.test.js
+    ├── NodeGroup.test.js
+    ├── Node.test.js
+    ├── RegionGroup.test.js
+    └── __snapshots__
+        ├── BoolGroup.test.js.snap
+        ├── Button.test.js.snap
+        ├── Edge.test.js.snap
+        ├── InfoBox.test.js.snap
+        ├── NodeGroup.test.js.snap
+        └── RegionGroup.test.js.snap
+```
+----------
+
+#### End-To-End Tests
+* There is still discussion on whether to use `Puppeteer` or `Cypress`
+
+#### Getting Started Writing Tests
+There's a ton of resources online. The simplest component testing is in `Button.test.js`.
+
+## Tools used
+* [Jest](https://jestjs.io/docs/en/getting-started) 
+	* Test runner, Mocking library and Assertion library (all in one)
+	* Snapshot testing (saves rendered HTML)
+* Enzyme
+	* Testing Utility
+	* key feature: shallow and deep rendering
+* Enzyme-to-json
+	* makes the stored snapshots a lot more human readable
+	* when a snapshot test fails, it's easier to figure out the difference
+
+#### Resources Used
+* [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
+* [Testing React with Jest and Enzyme (Blog Post)](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
