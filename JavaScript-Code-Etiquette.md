@@ -1,6 +1,13 @@
 # JavaScript Coding Style Guide #
 
-**TODO**: Create an ESLint configuration that will satisfy these conditions
+Proof-of-Concept branch on `eslint-prettier`
+
+### [ESLint](https://eslint.org/docs/user-guide/getting-started)
+* JavaScript Linter
+
+### [Prettier](https://prettier.io/)
+* can automatically fix formatting and coding style
+* ESLint + Prettier is more powerful than ESLint alone
 
 ### `if` blocks/braces ###
 If blocks should be of the form
