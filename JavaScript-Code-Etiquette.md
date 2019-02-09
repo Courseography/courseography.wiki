@@ -1,5 +1,8 @@
 # JavaScript Coding Style Guide #
 
+## How do I make my code pretty?
+`yarn run prettier`
+
 Proof-of-Concept branch on `eslint-prettier`
 
 ### [ESLint](https://eslint.org/docs/user-guide/getting-started)
@@ -13,6 +16,8 @@ Proof-of-Concept branch on `eslint-prettier`
 * can automatically fix formatting and coding style
 * ESLint + Prettier is more powerful than ESLint alone
 * can warn you
+* don't have to worry whether your code meets the code etiquette (see below)
+  * Prettier formats it for you
 
 ### Husky
 
