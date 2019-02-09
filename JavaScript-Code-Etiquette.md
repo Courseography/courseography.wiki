@@ -56,6 +56,7 @@ if (condition) {
 ````
 
 ### `'use strict';` ###
+__(2019-02: update: ES6/ES2015+ modules are always in strict mode, don't have to explicitly define)__
 The use strict statement at the top of a function is absolutely necessary. The use-strict statement lies underneath the function declaration, and has a blank line following it. It tells the compiler not to be lenient with the JavaScript code, which can be the first line of defence against syntactically incorrect or buggy code.
 
 ### var ###
