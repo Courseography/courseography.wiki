@@ -4,10 +4,46 @@ Proof-of-Concept branch on `eslint-prettier`
 
 ### [ESLint](https://eslint.org/docs/user-guide/getting-started)
 * JavaScript Linter
+* Warns you about potential bad code such as
+  * unused variables (maybe you created a variable and forgot to use it)
+  * used variable that hasn't been defined yet
+  * and sooo much more ...
 
 ### [Prettier](https://prettier.io/)
 * can automatically fix formatting and coding style
 * ESLint + Prettier is more powerful than ESLint alone
+* can warn you
+
+### Husky
+
+* git hooks
+  * scripts that run when certain events happen
+  * eg: pre-commit runs before a commit is made
+* pre-commit: if code doesn't meet Prettier standards, it won't let you commit
+
+### Why use both ESLint and Prettier? (why not just one?)
+If there is a code snippet like this:
+```js
+foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne(), noWayYouGottaBeKiddingMe());
+```
+
+**ESLint will**: warn you that it's too wide
+
+**Prettier will**: actually format it for you
+```js
+foo(
+  reallyLongArg(),
+  omgSoManyParameters(),
+  IShouldRefactorThis(),
+  isThereSeriouslyAnotherOne(),
+  noWayYouGottaBeKiddingMe()
+);
+```
+
+Read this to learn more
+https://github.com/prettier/prettier-eslint/issues/101
+
+---------------------------------------------------
 
 ### `if` blocks/braces ###
 If blocks should be of the form
