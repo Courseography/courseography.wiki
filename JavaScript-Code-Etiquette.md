@@ -3,6 +3,8 @@
 ## How do I make my code pretty?
 `yarn run prettier`
 
+You can can also run a git hook (see Husky, below)
+
 Proof-of-Concept branch on `eslint-prettier`
 
 ### [ESLint](https://eslint.org/docs/user-guide/getting-started)
@@ -25,6 +27,8 @@ Proof-of-Concept branch on `eslint-prettier`
   * scripts that run when certain events happen
   * eg: pre-commit runs before a commit is made
 * pre-commit: if code doesn't meet Prettier standards, it won't let you commit
+* More here
+  * https://prettier.io/docs/en/precommit.html
 
 ### Why use both ESLint and Prettier? (why not just one?)
 If there is a code snippet like this:
