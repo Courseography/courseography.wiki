@@ -21,7 +21,7 @@ Proof-of-Concept branch on `eslint-prettier`
 * don't have to worry whether your code meets the code etiquette (see below)
   * Prettier formats it for you
 
-### Husky
+### [Husky](https://github.com/typicode/husky)
 
 * git hooks
   * scripts that run when certain events happen
