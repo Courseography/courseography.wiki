@@ -44,7 +44,7 @@ Jest will also create and compare snapshots it generates and place them in a `__
 ----------
 
 #### End-To-End Tests
-* There is still discussion on whether to use `Puppeteer` or `Cypress`
+* `Cypress.io`
 
 #### Getting Started Writing Tests
 There's a ton of resources online. The simplest component testing is in `Button.test.js`.
@@ -59,7 +59,8 @@ There's a ton of resources online. The simplest component testing is in `Button.
 * Enzyme-to-json
 	* makes the stored snapshots a lot more human readable
 	* when a snapshot test fails, it's easier to figure out the difference
-
+* fetch-mock
+        * mock the fetch() API call used to get the graph data
 #### Resources Used
 * [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
 * [Testing React with Jest and Enzyme (Blog Post)](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
