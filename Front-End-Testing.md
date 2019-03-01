@@ -20,6 +20,7 @@ I've used the Testing Trophy idea to segregate my testing into
 #### Static Code Analysis
 More information on formatting and style can be found on the [JavaScript Code Etiquette Page](https://github.com/Courseography/courseography/wiki/JavaScript-Code-Etiquette)
 
+We use ESLint to avoid issues which can be caught by a linter.
 
 #### Unit Tests and Integration Tests
 Here is the structure of the Unit and Integration Tests.
