@@ -1,5 +1,5 @@
 # Front End Testing
-**Front-end testing is currently under development on the react-draw branch
+**Front-end testing is currently under development on the react-draw branch**
 ## Running the tests
 `yarn test`
 
