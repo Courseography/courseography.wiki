@@ -1,5 +1,5 @@
 # Front End Testing
-**Front-end testing is currently under development. No branches on the Courseography repository contain the front-end testing (as of January 31, 2019)** 
+**Front-end testing is currently under development on the react-draw branch
 ## Running the tests
 `yarn test`
 
