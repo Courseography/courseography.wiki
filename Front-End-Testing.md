@@ -3,6 +3,12 @@
 ## Running the tests
 `yarn test`
 
+### Running a specific file
+`yarn test "fileName"`
+
+for example
+`yarn test "Graph.test.js"`
+
 ### Break down of tests
 I've used the Testing Trophy idea to segregate my testing into
 * Static code analysis
