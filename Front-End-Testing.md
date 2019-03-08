@@ -1,6 +1,8 @@
 # Front End Testing
 **Front-end testing is currently under development on the react-draw branch**
-## Running the tests
+## Usage
+
+### Running the tests
 `yarn test`
 
 ### Running a specific file
@@ -15,7 +17,6 @@ I've used the Testing Trophy idea to segregate my testing into
 * Unit Tests
 * Integration Tests
 * End-to-end testing.
-
 
 #### Static Code Analysis
 More information on formatting and style can be found on the [JavaScript Code Etiquette Page](https://github.com/Courseography/courseography/wiki/JavaScript-Code-Etiquette)
@@ -51,8 +52,9 @@ Jest will also create and compare snapshots it generates and place them in a `__
 ----------
 
 #### End-To-End Tests
-* `Cypress.io`
+We would like to use `Cypress.io`.
 
+It is a faster alternative to Selenium.
 #### Getting Started Writing Tests
 There's a ton of resources online. The simplest component testing is in `Button.test.js`.
 
