@@ -73,9 +73,9 @@ There's a ton of resources online. The simplest component testing is in `Button.
 	* makes the stored snapshots a lot more human readable
 	* when a snapshot test fails, it's easier to figure out the difference
 * fetch-mock
-        * mock the fetch() API call used to get the graph data
+	* mock the fetch() API call used to get the graph data
 * [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
-        * Helper library for writing React integration tests
+	* Helper library for writing React integration tests
 
 #### Enzyme vs React-Testing-Library
 1. I (Fullchee) couldn't get some basic tests working with Enzyme
