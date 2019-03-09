@@ -24,8 +24,12 @@ More information on formatting and style can be found on the [JavaScript Code Et
 We use ESLint to avoid issues which can be caught by a linter.
 
 #### Unit Tests and Integration Tests
+
+The tests use the following small graph.
+![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/54066378-d5709500-41fc-11e9-80fa-7356e3c997cb.png)
+
 Here is the structure of the Unit and Integration Tests.
-Tests that end with "*.test.js" will be detected by Jest.
+Tests that end with "*.test.js" will be detected by Jest
 
 Jest will also create and compare snapshots it generates and place them in a `__snapshots__` folder
 ```
