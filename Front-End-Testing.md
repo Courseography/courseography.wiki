@@ -68,12 +68,21 @@ There's a ton of resources online. The simplest component testing is in `Button.
 	* Snapshot testing (saves rendered HTML)
 * Enzyme
 	* Testing Utility
-	* key feature: shallow and deep rendering
+	* key feature: shallow rendering for snapshot testing
 * Enzyme-to-json
 	* makes the stored snapshots a lot more human readable
 	* when a snapshot test fails, it's easier to figure out the difference
 * fetch-mock
         * mock the fetch() API call used to get the graph data
+* [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
+        * Helper library for writing React integration tests
+
+#### Enzyme vs React-Testing-Library
+1. I (Fullchee) couldn't get some basic tests working with Enzyme
+2. React Testing Library encourages better testing practices. (https://testing-library.com/docs/guiding-principles#docsNav)
+> The more your tests resemble the way your software is used, the more confidence they can give you.
+
+In the end we decided on React Testing Library but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
 #### Resources Used
 * [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
 * [Testing React with Jest and Enzyme (Blog Post)](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
