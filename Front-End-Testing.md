@@ -83,6 +83,14 @@ There's a ton of resources online. The simplest component testing is in `Button.
 > The more your tests resemble the way your software is used, the more confidence they can give you.
 
 In the end we decided on React Testing Library but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
+
+#### Location of Timers
+* TimeOuts
+        * Node mouseOut event
+        * InfoBox mouseOut event
+* Intervals
+        * onButtonPress (eg: the directional and zoom/out buttons
+
 #### Resources Used
 * [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
 * [Testing React with Jest and Enzyme (Blog Post)](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
