@@ -86,10 +86,10 @@ In the end we decided on React Testing Library but decided to keep Enzyme as wel
 
 #### Location of Timers
 * TimeOuts
-        * Node mouseOut event
-        * InfoBox mouseOut event
+	* Node mouseOut event
+	* InfoBox mouseOut event
 * Intervals
-        * onButtonPress (eg: the directional and zoom/out buttons
+	* onButtonPress (eg: the directional and zoom/out buttons
 
 #### Resources Used
 * [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
