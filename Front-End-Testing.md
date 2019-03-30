@@ -26,7 +26,7 @@ We use ESLint to avoid issues which can be caught by a linter.
 #### Unit Tests and Integration Tests
 
 The tests use the following small graph.
-![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/54959035-2c30db00-4f2e-11e9-8ea6-a691a54535bf.png)
+![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/55281876-9cfe3b80-5310-11e9-9ba6-32b34284d8be.png)
 
 Here is the structure of the Unit and Integration Tests.
 Tests that end with "*.test.js" will be detected by Jest
