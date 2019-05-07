@@ -1,7 +1,4 @@
 # Front End Testing
-**Front-end testing is currently under development on the react-draw branch**
-## Usage
-
 ### Running the tests
 `yarn test`
 
