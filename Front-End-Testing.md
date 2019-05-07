@@ -9,7 +9,7 @@ for example
 `yarn test "Graph.test.js"`
 
 ### Break down of tests
-I've used the Testing Trophy idea to segregate my testing into
+I've used the [Testing Trophy](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c) to split my testing into
 * Static code analysis
 * Unit Tests
 * Integration Tests
@@ -20,10 +20,14 @@ More information on formatting and style can be found on the [JavaScript Code Et
 
 We use ESLint to avoid issues which can be caught by a linter.
 
+A pre-commit git hook is run with ESLint (with [Husky](https://github.com/typicode/husky)). If ESLint complains, it can't be committed.
+
 #### Unit Tests and Integration Tests
 
-The tests use the following small graph.
+The tests use the following small graph:
+
 ![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/55281876-9cfe3b80-5310-11e9-9ba6-32b34284d8be.png)
+
 
 Here is the structure of the Unit and Integration Tests.
 Tests that end with "*.test.js" will be detected by Jest
@@ -56,8 +60,6 @@ Jest will also create and compare snapshots it generates and place them in a `__
 We would like to use `Cypress.io`.
 
 It is a faster alternative to Selenium.
-#### Getting Started Writing Tests
-There's a ton of resources online. The simplest component testing is in `Button.test.js`.
 
 ## Tools used
 * [Jest](https://jestjs.io/docs/en/getting-started) 
@@ -74,12 +76,12 @@ There's a ton of resources online. The simplest component testing is in `Button.
 * [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
 	* Helper library for writing React integration tests
 
-#### Enzyme vs React-Testing-Library
-1. I (Fullchee) couldn't get some basic tests working with Enzyme
-2. React Testing Library encourages better testing practices. (https://testing-library.com/docs/guiding-principles#docsNav)
+#### Why we chose React-Testing-Library (RTL) over Enzyme
+1. Fullchee couldn't get some basic tests working with Enzyme
+2. React Testing Library encourages [better testing practices](https://testing-library.com/docs/guiding-principles#docsNav)
 > The more your tests resemble the way your software is used, the more confidence they can give you.
 
-In the end we decided on React Testing Library but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
+We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
 
 #### Location of Timers
 * TimeOuts
@@ -87,7 +89,3 @@ In the end we decided on React Testing Library but decided to keep Enzyme as wel
 	* InfoBox mouseOut event
 * Intervals
 	* onButtonPress (eg: the directional and zoom/out buttons
-
-#### Resources Used
-* [Testing Trophy (Blog Post)](https://blog.kentcdodds.com/write-tests-not-too-many-mostly-integration-5e8c7fff591c)
-* [Testing React with Jest and Enzyme (Blog Post)](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
