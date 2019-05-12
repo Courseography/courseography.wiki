@@ -22,8 +22,10 @@ upstream  https://github.com/Courseography/courseography.git (push)
 ## Manual Setup
 
 ### Software Dependencies
+First, install both of the following.
 
-Stack, which you can install [here](http://docs.haskellstack.org/en/stable/README.html). We use this to manage the installation of the Courseography project's Haskell code.
+#### [Stack](https://docs.haskellstack.org/en/stable/README/)
+* We use this to manage the installation of the Courseography project's Haskell code.
 
 On **Windows**, install [Chocolatey](https://chocolatey.org/install).
 
@@ -35,9 +37,24 @@ $ scripts/setup_<your os>
 ```
 *Note*: this is a script intended for beginners; you may wish to read through the script and run modified commands to suit your own needs.
 
-ImageMagick, which you can install from a [binary](http://www.imagemagick.org/script/binary-releases.php) or a software repository, where you should be able to find it under the name `imagemagick`. Note that librsvg is required by ImageMagick for converting SVG to PNG. On OS X, if using Homebrew, you might need to install librsvg firstly by `brew install librsvg`. Then you can install ImageMagick with librsvg using the formula `brew install imagemagick --with-librsvg`.
+#### [ImageMagick](http://www.imagemagick.org/script/download.php)
+**Linux and Windows**
+* You can install from a [binary](http://www.imagemagick.org/script/download.php)
+	* or software repository, where you should be able to find it under the name `imagemagick`. 
+	* Note that `librsvg` is required by ImageMagick for converting SVG to PNG.
 
-A LaTeX distribution, which you can install [here](https://github.com/Courseography/courseography/wiki/Installing-Courseography).
+**OS X**
+Install `librsvg` firstly by 
+
+```$ brew install librsvg```.
+
+Then, install ImageMagick with librsvg using the formula 
+
+```$ brew install imagemagick --with-librsvg```
+
+#### A LaTeX distribution
+* **Mac**: [MacTex](http://www.tug.org/mactex/)
+* **Linux and Windows**: TeX Live or MikTeX
 
 ### Building Courseography
 
