@@ -99,5 +99,9 @@ Our final command is to start up the server.
 ```
 $ stack exec courseography
 ```
+Alternatively, you can also run
+```bash
+$ yarn start
+```
 
 Now open up your web browser and navigate to `http://localhost:8000/graph`. Hopefully, you'll see *Courseography*!
