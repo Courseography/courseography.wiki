@@ -83,6 +83,11 @@ It is a faster alternative to Selenium.
 
 We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
 
+### Mocking
+`js/setupTests.js` is run before any jest test.
+* overrides the request to the default graph (Computer Science) with the Test Graph
+* the fake/test data received from the mocked fetch requests are found in `/js/components/graph/__mocks__/`
+
 #### Location of Timers
 * TimeOuts
 	* Node mouseOut event
