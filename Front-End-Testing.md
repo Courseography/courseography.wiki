@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+   * [Running the tests](#running-the-tests)
+   * [Integration Tests](#integration-tests)
+      * [Writing your first test!](#writing-your-first-test)
+      * [Mocking (and why don't you cleanup?)](#mocking-and-why-dont-you-cleanup)
+         * [How do I get the test data on localhost?](#how-do-i-get-the-test-data-on-localhost)
+         * [Timer Mocking](#timer-mocking)
+      * [Snapshot Testing](#snapshot-testing)
+         * [Why we chose React-Testing-Library (RTL) over Enzyme](#why-we-chose-react-testing-library-rtl-over-enzyme)
+         * [End-To-End Tests](#end-to-end-tests)
+
 # Running the tests
 `yarn test`
 
