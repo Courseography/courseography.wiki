@@ -33,10 +33,12 @@ test("a Node should have the 'node' class", async () => {
 Our `jest` configuration is in `package.json`. [Here are the jest config docs.](https://jestjs.io/docs/en/configuration)
 
 `setupTests.js`
+
 * overrides the request to the default graph (Computer Science) with the Test Graph
 * the fake/test data received from the mocked fetch requests are found in `/js/components/graph/__mocks__/`
 
 `cleanup-after-each.js`
+
 Uses React Testing Library's cleanup and clears localStorage.
 
 #### How do I get the test data on localhost?
