@@ -11,7 +11,7 @@ The tests use the following small graph:
 
 We primarily use [React-Testing-Library](https://www.leighhalliday.com/introduction-react-testing-library) for writing integration tests.
 
-### Writing your first test!
+## Writing your first test!
 ```js
 import React from "react";
 import Node from "../Node";
