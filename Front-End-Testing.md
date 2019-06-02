@@ -1,4 +1,3 @@
-# Front End Testing
 ## Running the tests
 `yarn test`
 
