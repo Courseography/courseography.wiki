@@ -1,9 +1,9 @@
-## Running the tests
+# Running the tests
 `yarn test`
 
 Under the hood, we use [Jest](https://jestjs.io/en/getting-started)
 
-## Integration Tests
+# Integration Tests
 
 The tests use the following small graph:
 
@@ -28,7 +28,7 @@ test("a Node should have the 'node' class", async () => {
 2. Call helper TestGraph helper functions.
 	* File Location: `js/components/graph/__tests__/TestGraph.
 
-### Mocking (and why don't you `cleanup`?)
+## Mocking (and why don't you `cleanup`?)
 Our `jest` configuration is in `package.json`. [Here are the jest config docs.](https://jestjs.io/docs/en/configuration)
 
 `setupTests.js`
@@ -40,7 +40,7 @@ Our `jest` configuration is in `package.json`. [Here are the jest config docs.](
 
 Uses React Testing Library's cleanup and clears localStorage.
 
-#### How do I get the test data on localhost?
+### How do I get the test data on localhost?
 Add the following code to the top of `Graph.js`.
 
 Open `localhost:8000/graph` in **incognito mode**.
@@ -53,7 +53,7 @@ fetchMock.get("http://localhost:8000/get-json-data?graphName=Computer+Science",
 );
 ```
 
-#### Timer Mocking
+### Timer Mocking
 [Jest Timer Mocking Docs](https://jestjs.io/docs/en/timer-mocks)
 
 Location of timers in the repo
@@ -63,20 +63,20 @@ Location of timers in the repo
 * Intervals
 	* onButtonPress (eg: the directional and zoom/out buttons
 
-### Snapshot Testing
+## Snapshot Testing
 [Tutorial](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
 
 We use [Enzyme](https://airbnb.io/enzyme/docs/api/) under the hood for snapshot testing.
 
 ----------
 
-#### Why we chose React-Testing-Library (RTL) over Enzyme
+### Why we chose React-Testing-Library (RTL) over Enzyme
 React Testing Library encourages [better testing practices](https://testing-library.com/docs/guiding-principles#docsNav)
 > The more your tests resemble the way your software is used, the more confidence they can give you.
 
 We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing. Snapshot testing is great for preventing accidental changes to DOM elements.
 
-#### End-To-End Tests
+### End-To-End Tests
 None yet.
 We would like to use `Cypress.io`.
 
