@@ -75,7 +75,7 @@ We use [Enzyme](https://airbnb.io/enzyme/docs/api/) under the hood for snapshot 
 React Testing Library encourages [better testing practices](https://testing-library.com/docs/guiding-principles#docsNav)
 > The more your tests resemble the way your software is used, the more confidence they can give you.
 
-We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing, something we believe will be useful.
+We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing. Snapshot testing is great for preventing accidental changes to DOM elements.
 
 #### End-To-End Tests
 None yet.
