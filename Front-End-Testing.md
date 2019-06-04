@@ -41,6 +41,27 @@ test("a Node should have the 'node' class", async () => {
 2. Call helper TestGraph helper functions.
 	* File Location: `js/components/graph/__tests__/TestGraph.
 
+
+## Debugging a test with Visual Studio Code
+TODO: should this be added to the repo?
+
+Place the following code in a file called `courseography/.vscode/launch.json`
+```json
+{
+    "configurations": [{
+        "type": "node",
+        "request": "launch",
+        "name": "Courseography Tests",
+        "program": "${workspaceRoot}/node_modules/.bin/jest",
+        "args": [
+            "-i"
+        ],
+        "disableOptimisticBPs": true
+    }]
+}
+```
+
+
 ## Mocking (and why don't you `cleanup`?)
 Our `jest` configuration is in `package.json`. [Here are the jest config docs.](https://jestjs.io/docs/en/configuration)
 
