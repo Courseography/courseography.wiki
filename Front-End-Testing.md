@@ -40,6 +40,20 @@ test("a Node should have the 'node' class", async () => {
 1. Call the async builder which gives you a static TestGraph (a wrapper around the graph DOM element)
 2. Call helper TestGraph helper functions.
 	* File Location: `js/components/graph/__tests__/TestGraph.
+### State Definitions
+Course, Boolean and Hybrid nodes have CSS states.
+
+Here are some images as to how they transition from each other.
+
+#### Only Clicking
+![click-fsm](https://user-images.githubusercontent.com/11246258/59152644-7813fc00-8a16-11e9-9e17-4aeb71d6ba57.jpg)
+
+#### Only Mouse Over Event
+![mouseOver-fsm](https://user-images.githubusercontent.com/11246258/59152645-79452900-8a16-11e9-86c2-3ff407d441e4.jpeg)
+
+#### Only Mouse Out Event
+![mouseOut-fsm](https://user-images.githubusercontent.com/11246258/59152646-7a765600-8a16-11e9-9427-dcfda5d4d914.jpg)
+
 
 
 ## Debugging a test with Visual Studio Code
