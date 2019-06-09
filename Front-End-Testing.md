@@ -70,7 +70,11 @@ Place the following code in a file called `courseography/.vscode/launch.json`
         "args": [
             "-i"
         ],
-        "disableOptimisticBPs": true
+        "disableOptimisticBPs": true,
+        "skipFiles": [
+            "<node_internals>/**",
+            "${workspaceFolder}/node_modules/**/*.js"
+        ]
     }]
 }
 ```
