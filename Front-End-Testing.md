@@ -20,7 +20,7 @@ Under the hood, we use [Jest](https://jestjs.io/en/getting-started)
 
 The tests use the following small graph:
 
-![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/55281876-9cfe3b80-5310-11e9-9ba6-32b34284d8be.png)
+![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/61259192-1cd8d600-a747-11e9-9d2b-d512b1c8748e.jpg)
 
 We primarily use [React-Testing-Library](https://www.leighhalliday.com/introduction-react-testing-library) for writing integration tests.
 
