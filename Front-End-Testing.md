@@ -129,7 +129,11 @@ React Testing Library encourages [better testing practices](https://testing-libr
 We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing. Snapshot testing is great for preventing accidental changes to DOM elements.
 
 ### End-To-End Tests
-None yet.
-We would like to use `Cypress.io`.
+[Cypress.io]()
+Start Cypress with
+```bash
+yarn run cypress open
+```
 
-It is a faster alternative to Selenium.
+**Why Cypress over Selenium?**
+https://www.cypress.io/how-it-works/
