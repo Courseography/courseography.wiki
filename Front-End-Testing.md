@@ -22,7 +22,7 @@ The tests use the following small graph:
 
 ![Screenshot of the fake graph for testing](https://user-images.githubusercontent.com/11246258/61259192-1cd8d600-a747-11e9-9d2b-d512b1c8748e.jpg)
 
-We primarily use [React-Testing-Library](https://www.leighhalliday.com/introduction-react-testing-library) for writing integration tests.
+We use [React-Testing-Library](https://www.leighhalliday.com/introduction-react-testing-library) for writing integration tests.
 
 ## Writing your first test!
 ```js
