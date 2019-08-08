@@ -81,7 +81,9 @@ Place the following code in a file called `courseography/.vscode/launch.json`
 
 
 ## Mocking (and why don't you `cleanup`?)
-Our `jest` configuration is in `package.json`. [Here are the jest config docs.](https://jestjs.io/docs/en/configuration)
+Our `jest` configuration is in `package.json`. 
+
+[Here are the jest config docs.](https://jestjs.io/docs/en/configuration)
 
 `setupTests.js`
 
@@ -104,17 +106,6 @@ fetchMock.get("http://localhost:8000/get-json-data?graphName=Computer+Science",
  testData
 );
 ```
-
-### Timer Mocking
-[Jest Timer Mocking Docs](https://jestjs.io/docs/en/timer-mocks)
-
-Location of timers in the repo
-* TimeOuts
-	* Node mouseOut event
-	* InfoBox mouseOut event
-* Intervals
-	* onButtonPress (eg: the directional and zoom/out buttons
-
 ## Snapshot Testing
 [Tutorial](https://medium.com/codeclan/testing-react-with-jest-and-enzyme-20505fec4675)
 
@@ -129,11 +120,12 @@ React Testing Library encourages [better testing practices](https://testing-libr
 We decided on React Testing Library for the bulk of the work but decided to keep Enzyme as well for Snapshot testing. Snapshot testing is great for preventing accidental changes to DOM elements.
 
 ### End-To-End Tests
-[Cypress.io]()
+[Cypress.io](cypres.io)
 Start Cypress with
 ```bash
 yarn run cypress open
 ```
 
 **Why Cypress over Selenium?**
+
 https://www.cypress.io/how-it-works/
