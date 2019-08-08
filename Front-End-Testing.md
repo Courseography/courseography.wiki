@@ -39,7 +39,7 @@ test("a Node should have the 'node' class", async () => {
 
 1. Call the async builder which gives you a static TestGraph (a wrapper around the graph DOM element)
 2. Call helper TestGraph helper functions.
-	* File Location: `js/components/graph/\_\_tests\_\_/TestGraph`.
+	* File Location: `js/components/graph/__tests__/TestGraph`.
 ### State Definitions
 Course, Boolean and Hybrid nodes have CSS states.
 
