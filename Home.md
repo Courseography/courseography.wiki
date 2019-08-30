@@ -9,13 +9,6 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
   * [[Learning the Ropes]]
   * [[Tutorials]]
 
-#### React & Flux
-
-_**Work-in-progress on the [react-graph](https://github.com/Courseography/courseography/tree/react-graph) branch**_
-
-  * [[Overview|React & Flux: Overview]]
-  * [[Tools|React & Flux: Tools]]
-
 #### Happstack
 
   * [[Happstack]]
