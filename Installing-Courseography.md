@@ -38,13 +38,21 @@ $ scripts/setup_<your os>
 *Note*: this is a script intended for beginners; you may wish to read through the script and run modified commands to suit your own needs.
 
 #### [ImageMagick](http://www.imagemagick.org/script/download.php)
-**Linux and Windows**
-* You can install from a [binary](http://www.imagemagick.org/script/download.php)
-	* or software repository, where you should be able to find it under the name `imagemagick`. 
+
+**Windows**
+
+http://www.imagemagick.org/script/download.php
+
+**Linux**
+
+* [RedHat/Fedora (RPM based)](http://www.imagemagick.org/script/download.php)
+* Ubuntu: `sudo apt install imagemagick`
+
 	* Note that `librsvg` is required by ImageMagick for converting SVG to PNG.
 
 **OS X**
-Install `librsvg` firstly by 
+
+Install `librsvg` first with 
 
 ```$ brew install librsvg```.
 
