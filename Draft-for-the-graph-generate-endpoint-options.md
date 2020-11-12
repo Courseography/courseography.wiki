@@ -10,7 +10,7 @@ Unless otherwise stated, all options are "include by default" (so add to include
     departments : [string],   -- list of department prefixes ("CSC", or "MAT") to include
     excludedDepth : int,      -- how deep to recurse on courses from excluded departments (default 0)
     maxDepth: int,            -- total recursive depth to recurse on (default -1 for infinity)
-    courseNumPrefix: [int],   -- filter based on course number (most useful for filtering based on year)
+    courseNumPrefix: [int],   -- filter based on course number (most useful for filtering based on year, maybe rework this for grad courses)
     distribution: [string]    -- like "artsci", or "engineering"
     location: [string]        -- like "st_george", or "scarborough"
     noRaws: bool              -- filter out any nodes which are raw values
