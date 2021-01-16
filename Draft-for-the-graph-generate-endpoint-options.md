@@ -12,7 +12,7 @@ Unless otherwise stated, all options are "include by default" (so add to include
     maxDepth: int,            -- total recursive depth to recurse on (default -1 for infinity)
     courseNumPrefix: [int],   -- filter based on course number (most useful for filtering based on year, maybe rework this for grad courses)
     distribution: [string]    -- like "artsci", or "engineering"
-    location: [string]        -- like "st_george", or "scarborough"
+    location: [string]        -- like "utsg", or "utsc"
     noRaws: bool              -- filter out any nodes which are raw values
     noGrades: bool            -- remove all grade nodes, but still keep their children
 }
