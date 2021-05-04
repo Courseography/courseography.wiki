@@ -1,3 +1,5 @@
+# This page is out of date and shouldn't be used. Please follow the setup instructions in the [README](https://github.com/Courseography/courseography/blob/master/README.md).
+
 Courseography should be pretty easy to install, and should run on any platform. Let me know if you have any problems!
 
 ## Getting set up with Git/Github
