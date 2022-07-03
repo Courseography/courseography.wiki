@@ -1,6 +1,6 @@
 # Requirement Parsers
 ## Background
-This documentation specifies the string patterns each parser in `/app/WebParsing/ReqParser.hs` accepts in [Extended Backus-Naur Form (EBNF)](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form).
+This documentation specifies the string patterns each parser in [`/app/WebParsing/ReqParser.hs`](https://github.com/Courseography/courseography/blob/master/app/WebParsing/ReqParser.hs) accepts in [Extended Backus-Naur Form (EBNF)](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form).
 The main notations used are
 Notation | Meaning
 :-:|:-:
@@ -8,7 +8,7 @@ Notation | Meaning
 `a, b` | a followed by b
 `a - b` | a but not b
 `n * a` | n number of a's
-`"..."` | string literal (case insensitive[^1])
+`"..."` | string literal (case insensitive<sup>[[1]](#footnotes)</sup>)
 `[...]` | optional
 `{...}` | 1 or more
 `(...)` | grouping
@@ -68,9 +68,9 @@ justParser | `[{space}], courseIDParser, [{space}], [lParen, (percentParser \| l
 courseParser | `parParser \| cutoffParser \| justParser`
 categoryParser | `[{space}], (fcesParser \| courseParser, cgpaParser, programOrParser, rawTextParser), [{space}]`
 programParser | `[{space}], [{character - (degreeType \| programSuffix \| progGroupSeparator \| progOrSeparator \| "." \| ";)}]`
-(helper) oneOfParser p[^2] | `[{space}], oneOfSeparator, [{space}], p, [{(orSeparator \| andSeparator), p}]`
-(helper) orParser p[^2] | `p, [{orSeparator, p}];`
-(helper) andParser p[^2] | `p [{andSeparator, (? oneOfParser p ? \| ? orParser p ?)}]`
+(helper) oneOfParser p<sup>[[2]](#footnote)</sup> | `[{space}], oneOfSeparator, [{space}], p, [{(orSeparator \| andSeparator), p}]`
+(helper) orParser p<sup>[[2]](#footnote)</sup> | `p, [{orSeparator, p}];`
+(helper) andParser p<sup>[[2]](#footnote)</sup> | `p [{andSeparator, (? oneOfParser p ? \| ? orParser p ?)}]`
 programGroupParser | `programParser, [{progGroupSeparator, programParser}], degreeType, [{orSeparator, degreeType}], [degreeType \| programSuffix]`
 programOrParser | `[{space}], programPrefix, programGroupParser, [{progOrSeparator, programGroupParser}]`
 fcesParser | `[completionPrefix], creditsParser, [departmentParser], [{space}], fceSeparator, [includingSeparator, ? andParser categoryParser ?], [fromSeparator], [{space}], [anyModifierParser], modAndParser`
@@ -138,8 +138,9 @@ anyModifierParser | `"any subject"`
 cgpaParser | `""`
 reqParser | everything in [`app/ParserTests/ParserTests.hs`](https://github.com/Courseography/courseography/blob/master/app/ParserTests/ParserTests.hs)
 
-[^1]: String literals are not case insensitive in EBNF by default, but for the
-  simplicity of the documentation, assume they are :)
-[^2]: These are context-sensitive and therefore not EBNF.
+## Footnotes
+1. String literals are not case insensitive in EBNF by default,
+  but for the simplicity of the documentation, assume they are :)
+2. These are context-sensitive and therefore not EBNF.
   However, we use them here because they are not parsers.
   They are helper functions.
