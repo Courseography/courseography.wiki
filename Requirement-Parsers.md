@@ -53,7 +53,7 @@ oneOfSeparator | `("one of either" \| "one of the following" \| "at least one of
 creditsParser | `[{space}], {digit}, [".", {digit}]`
 percentParser | `2 * digit, ? not followed by another digit ?, ["%"]`
 letterParser | `("A" \| "B" \| "C" \| "D" \| "E" \| "F"), ? not followed by another letter ?, ["+", "-"]`
-infoParser | `character - ")", ")"`
+infoParser | `{character - ")"}, ")"`
 gradeParser | `((lParen, (percentParser \| letterParser), rParen) \| percentParser \| letterParser), (andSeparator \| orSeparator \| space \| "(" \| ")" \| "," \| "/" \| ";")`
 coBefParser | `["an" \| "a " ? not followed by "in" ?], [{space}], [("minimum grade" \| "minimum mark" \| "minimum" \| "grade" \| "final grade" \| "at least"), [{space}], ["of"], [{space}]], gradeParser, [{space}], [{character - singleParser}], singleParser`
 coAftParer | `singleParser, [{space}], lParen, [{character - ("(" \| ")" \| orSeparator \| andSeparator \| gradeParser ? not followed by digit or letter ?)}], [{character - rParen}], rParen`
