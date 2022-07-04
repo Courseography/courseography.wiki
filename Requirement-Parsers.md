@@ -21,9 +21,9 @@ not "`a` followed by (`b` or `c`) followed by `d`".
 In addition, some logic cannot be represented in EBNF,
 and are therefore described in plain English and expressed as `? ... ?`.
 
-## Accepted strings
+## Definitions
 #### Predefined symbols
-Symbol | Accepted string
+Symbol | Definition
 -:|-
 space | `" "`
 digit | `"0" \| "1" \| "2" \| "3" \| "4" \| "5" \| "6" \| "7" \| "8" \|" 9"`
@@ -31,10 +31,10 @@ letter | `? all upper and lower case English letters ?`
 character | `? all ASCII characters ?`
 
 #### Parsers
-Note: The parsers do not necessarily return the strings that they accept.
-For example, `gradeParser` may accept `"(73%), and"` but would only return `73`.
+Note: The parsers do not necessarily return the strings that they consume.
+For example, `gradeParser` may consume `"(73%), and"` but would only return `73`.
 
-Parser | Accepted string
+Parser | Definition
 -:|-
 fromSeparator | `[{space}], ("of any of the following:" \| "of" \| "from the following: " \| "from the" \| "from:" \| "from" \| "at the" \| "at" \| "in")`
 completionPrefix | `("Completion of at least" \| "Completion of a minimum of" \| "Completion of" \| "have completed" \| "At least one additional" \| "At least one" \| "At least" \| "Any" \| "a"), {space}`
@@ -87,7 +87,7 @@ cgpaParser | `[cgpaPrefix], creditsParser, [{space}], ["cGPA"], [{space}], {char
 reqParser | `? andParser categoryParser ?`
 
 ## Examples
-Parser | Example accepted string
+Parser | Example accepted string(s)
 -:|-
 fromSeparator | `" of any of the following:"`
 completionPrefix | `"completion of at least"`
