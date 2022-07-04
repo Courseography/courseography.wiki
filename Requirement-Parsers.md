@@ -14,12 +14,12 @@ Notation | Meaning
 `{...}` | 1 or more
 `(...)` | grouping
 
-In addition, some logic cannot be represented in EBNF,
-and are therefore described in plain English and expressed as `? ... ?`.
-
-In terms of precedence, `-` > `,` > `|`.
+`,` has a higher precedence than `|`.
 This means `a, b | c, d` translates to "(`a` followed by `b`) or (`c` followed by `d`)"
 not "`a` followed by (`b` or `c`) followed by `d`".
+
+In addition, some logic cannot be represented in EBNF,
+and are therefore described in plain English and expressed as `? ... ?`.
 
 ## Accepted strings
 #### Predefined symbols
@@ -27,7 +27,7 @@ Symbol | Accepted string
 -:|-
 space | `" "`
 digit | `"0" \| "1" \| "2" \| "3" \| "4" \| "5" \| "6" \| "7" \| "8" \|" 9"`
-letter | `? all upper and lower case english letters ?`
+letter | `? all upper and lower case English letters ?`
 character | `? all ASCII characters ?`
 
 #### Parsers
