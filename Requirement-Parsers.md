@@ -13,6 +13,7 @@ Notation | Meaning
 `[...]` | optional
 `{...}` | 1 or more
 `(...)` | grouping
+`(*...*)` | comment
 
 `,` has a higher precedence than `|`.
 This means `a, b | c, d` translates to "(`a` followed by `b`) or (`c` followed by `d`)"
@@ -25,7 +26,6 @@ and are therefore described in plain English and expressed as `? ... ?`.
 #### Predefined symbols
 Symbol | Definition
 -:|-
-space | `" "`
 digit | `"0" \| "1" \| "2" \| "3" \| "4" \| "5" \| "6" \| "7" \| "8" \|" 9"`
 letter | `? all upper and lower case English letters ?`
 character | `? all ASCII characters ?`
@@ -78,7 +78,7 @@ fcesModifiersParserNoRaw = courseAsModParser | levelParser | departmentParser;
 fcesModifiersParser = fcesModifiersParserNoRaw | rawModifierParser;
 modAndParser = fcesModifiersParser, {[fromSeparator], fcesModifiersParserNoRaw};
 courseAsModParser = ? andParser courseParser ?;
-levelParser = 3 * digit, ["+"], (space | "-"), "level", [courseLiteralParser], ["or higher"];
+levelParser = 3 * digit, ["+"], ["-"], "level", [courseLiteralParser], ["or higher"];
 departmentParser = {character - (courseLiteralParser | fceSeparator | orSeparator | andSeparator | fromSeparator)}, [courseLiteralparser];
 rawModifierParser = {character - (andSeparator | orSeparator)};
 anyModifierParser = "any", ("field" | "subject");
