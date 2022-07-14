@@ -158,5 +158,5 @@ reqParser | everything in [`app/ParserTests/ParserTests.hs`](https://github.com/
 1. String literals are not case insensitive in EBNF by default,
   but for the simplicity of the documentation, assume they are :)
 2. These are context-sensitive and therefore not EBNF.
-  However, we use them here because they are not parsers.
-  They are helper functions.
+  However, we use them here to make the grammar more concise
+  without the repetition.
