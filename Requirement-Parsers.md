@@ -83,7 +83,7 @@ andSeparator = ", and" | ", an additional" | ", additional" | "," | "and" | "; a
 fromSeparator = "of any of the following:" | "of" | "from the following:" | "from the" | "from:" | "from" | "at the" | "at" | "in";
 progGroupSeparator = "," | "or a" | "or";
 progOrSeparator = "or in a";
-includingSeparator = [","], "including";
+includingSeparator = ", including" | "including";
 
 completionPrefix = "Completion of at least" | "Completion of a minimum of" | "Completion of" | "have completed" | "At least one additional" | "At least one" | "At least" | "Any" | "a";
 programPrefix = "admission to" | "enrolment in the" | "enrolment in an" | "enrolment in a" | "enrolment in";
