@@ -35,56 +35,70 @@ Note: The parsers do not necessarily return the strings that they consume.
 For example, `gradeParser` may consume `"(73%), and"` but would only return `73`.
 
 ```ebnf
-fromSeparator = "of any of the following:" | "of" | "from the following: " | "from the" | "from:" | "from" | "at the" | "at" | "in";
-completionPrefix = "Completion of at least" | "Completion of a minimum of" | "Completion of" | "have completed" | "At least one additional" | "At least one" | "At least" | "Any" | "a";
-cgpaPrefix = "and will normally have a CGPA of at least" | "with a CGPA of at least" | "with a minimum cGPA of" | "and a minimum cGPA of" | "and minimum cGPA of" | "a CGPA of at least" | "a minimum cGPA of" | "minimum cGPA of" | "with" | "cGPA";
-programPrefix = "admission to" | "enrolment in the" | "enrolment in an" | "enrolment in a" | "enrolment in";
-degreeType = "major | "minor" | "specialist";
-programSuffix = "program of study" | "program";
+requirement = ? and (category | "(", category, ")") ?;
+category = fces | course | cgpa | programOr | rawText;
+
+(* fces *)
+fces = [completionPrefix], float, [department], fceSeparator, [includingSeparator, ? and category ?], [fromSeparator], [anyModifier], modifiers;
+
+modifiers = modifier, [{[fromSeparator], modifiersNoRaw}];
+modifier = modifiersNoRaw | rawModifier;
+modifiersNoRaw = ? and course ? | level | department;
+rawModifier = {character - (andSeparator | orSeparator)};
+level = 3 * digit, ["+" | "-"], "level", [courseLiteral], ["or higher"];
+department = {character - (courseLiteral | fceSeparator | orSeparator | andSeparator | fromSeparator)}, [courseLiteral];
+
+(* course *)
+course = courseOptionalCutoff | cutoffBefore | cutoffBefore;
+
+courseOptionalCutoff = courseID, ["(", (percentGrade | letterGrade | info), ")"];
+cutoffBefore = ["an" | "a " ? not followed by "in" ?], [("minimum grade" | "minimum mark" | "minimum" | "grade" | "final grade" | "at least"), ["of"]], grade, [{character - courseID}], courseID;
+cutoffAfter = courseID, "(", [{character - ("(" | ")" | orSeparator | andSeparator | grade ? not followed by digit or letter ?)}], [{character - ")"}], ")";
+
+courseID = (utsgCourseCode | utscCourseCode), ("H" | "Y"), digit;
+utsgCourseCode = 3 * letter, 3 * digit;
+utscCourseCode = 4 * letter, 2 * digit;
+grade = "(", (percentParser | letterGrade), ")" | percentParser | letterGrade;
+percentGrade = 2 * digit ? not followed by another digit ?, ["%"];
+letterGrade = ("A" | "B" | "C" | "D" | "E" | "F") ? not followed by another letter ?, ["+", "-"];
+info = {character - ")"}, ")";
+
+(* cgpa *)
+cgpa = [cgpaPrefix], float, ["cGPA"], {character - (andSeparator | orSeparator)};
+
+(* program *)
+programOr = programPrefix, programGroup, [{progOrSeparator, programGroup}];
+
+programGroup = program, [{progGroupSeparator, program}], degreeType, [{orSeparator, degreeType}], [degreeType | programSuffix];
+program = [{character - (degreeType | programSuffix | progGroupSeparator | progOrSeparator | "." | ";")}];
+
+(* rawText *)
+rawText = {character - (";" | "\n")} | "";
+
+(* Other *)
 fceSeparator = "FCEs." | "FCEs" | "FCE." | "FCE" | "credits" | "credit" | "full-course equivalents" | "additional credits" | "additional credit";
-includingSeparator = [","], "including";
-lParen = "(";
-rParen = ")";
+oneOfSeparator = ("one of either" | "one of the following" | "at least one of" | "one of" | "1 of" | "at least 1 of"), [":"];
 orSeparator = "/" | "or" | ", or";
 andSeparator = ", and" | ", an additional" | ", additional" | "," | "and" | "; and" | "." | ";" | "&" | "+" | "plus";
+fromSeparator = "of any of the following:" | "of" | "from the following:" | "from the" | "from:" | "from" | "at the" | "at" | "in";
 progGroupSeparator = "," | "or a" | "or";
 progOrSeparator = "or in a";
-oneOfSeparator = ("one of either" | "one of the following" | "at least one of" | "one of" | "1 of" | "at least 1 of"), [":"];
+includingSeparator = [","], "including";
 
-creditsParser = {digit}, [".", {digit}];
-percentParser = 2 * digit, ? not followed by another digit ?, ["%"];
-letterParser = ("A" | "B" | "C" | "D" | "E" | "F"), ? not followed by another letter ?, ["+", "-"];
-infoParser = {character - ")"}, ")";
-gradeParser = ((lParen, (percentParser | letterParser), rParen) | percentParser | letterParser), (andSeparator | orSeparator | "(" | ")" | "," | "/" | ";");
-coBefParser = ["an" | "a " ? not followed by "in" ?], [("minimum grade" | "minimum mark" | "minimum" | "grade" | "final grade" | "at least"), ["of"]], gradeParser, [{character - singleParser}], singleParser;
-coAftParer = singleParser, lParen, [{character - ("(" | ")" | orSeparator | andSeparator | gradeParser ? not followed by digit or letter ?)}], [{character - rParen}], rParen;
-cutoffParser = coAftParser | coBefParser;
-parParser = lParen, reqParser, rParen;
-rawTextParser = [{characters - (";" | "\n")}];
-utsgCourseCodeParser = 3 * letter, 3 * digit;
-utscCourseCodeParser = 4 * letter, 2 * digit;
-courseIDParser = (utsgCourseCodeParser | utscCourseCodeParser), ("H" | "Y"), digit;
-singleParser = courseIDParser;
-justParser = courseIDParser, [lParen, (percentParser | letterParser | infoParser), rParen];
-courseParser = parParser | cutoffParser | justParser;
-categoryParser = fcesParser | courseParser | cgpaParser | programOrParser | rawTextParser;
-programParser = [{character - (degreeType | programSuffix | progGroupSeparator | progOrSeparator | "." | ";")}];
-(* helper (see footnote [2]) *) oneOfParser p = oneOfSeparator, p, [{(orSeparator | andSeparator), p}];
-(* helper (see footnote [2]) *) orParser p = p, [{orSeparator, p}];
-(* helper (see footnote [2]) *) andParser p = p [{andSeparator, (? oneOfParser p ? | ? orParser p ?)}];
-programGroupParser = programParser, [{progGroupSeparator, programParser}], degreeType, [{orSeparator, degreeType}], [degreeType | programSuffix];
-programOrParser = programPrefix, programGroupParser, [{progOrSeparator, programGroupParser}];
-fcesParser = [completionPrefix], creditsParser, [departmentParser], fceSeparator, [includingSeparator, ? andParser categoryParser ?], [fromSeparator], [anyModifierParser], modAndParser;
-fcesModifiersParserNoRaw = courseAsModParser | levelParser | departmentParser;
-fcesModifiersParser = fcesModifiersParserNoRaw | rawModifierParser;
-modAndParser = fcesModifiersParser, {[fromSeparator], fcesModifiersParserNoRaw};
-courseAsModParser = ? andParser courseParser ?;
-levelParser = 3 * digit, ["+" | "-"], "level", [courseLiteralParser], ["or higher"];
-departmentParser = {character - (courseLiteralParser | fceSeparator | orSeparator | andSeparator | fromSeparator)}, [courseLiteralparser];
-rawModifierParser = {character - (andSeparator | orSeparator)};
-anyModifierParser = "any", ("field" | "subject");
-cgpaParser = [cgpaPrefix], creditsParser, ["cGPA"], {character - (andSeparator | orSeparator)};
-reqParser = ? andParser categoryParser ?;
+completionPrefix = "Completion of at least" | "Completion of a minimum of" | "Completion of" | "have completed" | "At least one additional" | "At least one" | "At least" | "Any" | "a";
+programPrefix = "admission to" | "enrolment in the" | "enrolment in an" | "enrolment in a" | "enrolment in";
+cgpaPrefix = "and will normally have a CGPA of at least" | "with a CGPA of at least" | "with a minimum cGPA of" | "and a minimum cGPA of" | "and minimum cGPA of" | "a CGPA of at least" | "a minimum cGPA of" | "minimum cGPA of" | "with" | "cGPA";
+programSuffix = "program of study" | "program";
+
+degreeType = "major" | "minor" | "specialist";
+courseLiteral = "course" | "courses";
+anyModifier = "any", ("field" | "subject");
+float = {digit}, [".", {digit}];
+
+(* Helpers (see footnote [2]) *)
+oneOf p = oneOfSeparator, p, [{(orSeparator | andSeparator), p}];
+or p = p, [{orSeparator, p}];
+and p = p [{andSeparator, (? oneOf p ? | ? or p ?)}];
 ```
 
 ## Examples
