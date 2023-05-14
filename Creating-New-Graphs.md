@@ -29,7 +29,10 @@ The *only* data which is kept from this graph are the positions of the nodes and
 Once you are completely finished with your graph, do two things:
 
 1. Save the graphml file.
-2. Go to **File** -> **Export** and save your graph as an `svg` file (name doesn't matter, as this is temporary). In the dialog that appears, make sure the "Margin Width" is **0**, and "Region" is set to **Complete Diagram**. You do not need to change any other settings.
+2. Go to **File** -> **Export** and save your graph as an `svg` file (name doesn't matter, as this is temporary). In the dialog that appears, make sure that:
+    - "Margin Width" is **0**
+    - "Region" is set to **Complete Diagram**
+    - (recommended) In the "Image" tab, select "Transparent background".
 
 Now proceed to the next section!
 
@@ -37,8 +40,8 @@ Now proceed to the next section!
 
 We are now going to import the file:
 
-1. Go to **Edit** -> **Preferences...**. Under **Input/Output -> SVG output**, make sure the "Allow relative coordinates" checkbox is *not* checked.
-2. Go to **File** -> **Import** and import the `svg` file you created in yEd. You should then see the graph appear in Inkscape.
+1. Go to **Edit** -> **Preferences...**. Under **Input/Output -> SVG output**, make sure the "Path data -> Path String format" option is set to "Absolute".
+2. Go to **File** -> **Import** and import the `svg` file you created in yEd. Ensure "Include SVG image as editable object(s) in the current file" is selected. You should then see the graph appear in Inkscape.
 3. Your imported graph is likely not the same size as the default canvas. Make sure nothing is selected, and then go to **File** -> **Document Properties**. Press the "Resize page to drawing or selection" button.
 4. Save this into a file `dddYYYY.svg`.
 
