@@ -8,6 +8,7 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
   * [[Development Workflow]]
   * [[Learning the Ropes]]
   * [[Tutorials]]
+  * [[Debugging]]
 
 #### Happstack
 
