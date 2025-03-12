@@ -9,6 +9,7 @@ Welcome to the Courseography wiki! Here you'll find information on the structure
   * [[Learning the Ropes]]
   * [[Tutorials]]
   * [[Haskell Debugging Guide]]
+  * [[Haskell Language Server (HLS) Guide]]
 
 #### Happstack
 
